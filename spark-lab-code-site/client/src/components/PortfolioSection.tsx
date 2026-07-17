@@ -5,8 +5,13 @@ import {
   ChevronLeft,
   ChevronRight,
   Zap,
+  Target,
+  Lightbulb,
+  TrendingUp,
 } from "lucide-react";
 import { motion, AnimatePresence, PanInfo } from "framer-motion";
+import "@fontsource/league-spartan/400.css";
+import "@fontsource/league-spartan/700.css";
 
 export default function PortfolioSection() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -14,9 +19,13 @@ export default function PortfolioSection() {
 
   const projects = [
     {
-      title: "TemperAndin | Gestão de Vendas",
-      description:
-        "Sistema versátil para controle de vendas, gestão de estoque e análise financeira. Perfeito para escalar negócios no setor de alimentação e comércio varejista.",
+      title: "TemperAndin",
+      role: "Gestão de Vendas & Estoque",
+      challenge:
+        "Controle de estoque manual em planilhas, gerando divergências e perda de tempo no fechamento do caixa.",
+      solution:
+        "PDV integrado com gestão de estoque em tempo real e dashboards financeiros centralizados.",
+      result: "Fechamento de caixa 3x mais rápido",
       tags: ["PDV", "Estoque Inteligente", "Dashboards"],
       image: "/temperandin.png",
       demoLink:
@@ -24,9 +33,13 @@ export default function PortfolioSection() {
       detailsLink: "/projetos/temperandin",
     },
     {
-      title: "BarberFlow | Agendamento & ERP",
-      description:
-        "Plataforma inteligente de agendamentos com gestão VIP, pagamentos online e relatórios automatizados. Aumente o faturamento da sua barbearia ou salão.",
+      title: "BarberFlow",
+      role: "Agendamento & ERP",
+      challenge:
+        "Agendamentos por WhatsApp gerando conflitos de horário e faltas sem previsibilidade de receita.",
+      solution:
+        "Plataforma de agendamento online com gestão de clientes VIP e pagamentos via Pix integrados.",
+      result: "Redução nas faltas com lembretes automáticos",
       tags: ["Agendamento Online", "Fidelização", "Pagamento Pix"],
       image: "/barberflow.png",
       demoLink:
@@ -35,12 +48,11 @@ export default function PortfolioSection() {
     },
   ];
 
-  // Autoplay que pausa quando o usuário interage
   useEffect(() => {
     if (isPaused) return;
     const timer = setInterval(() => {
       setCurrentIndex(prev => (prev + 1) % projects.length);
-    }, 5000);
+    }, 6000);
     return () => clearInterval(timer);
   }, [currentIndex, projects.length, isPaused]);
 
@@ -48,12 +60,11 @@ export default function PortfolioSection() {
   const prevSlide = () =>
     setCurrentIndex(prev => (prev - 1 + projects.length) % projects.length);
 
-  // Lógica de "Arrastar" (Swipe) para mobile
   const handleDragEnd = (
     event: MouseEvent | TouchEvent | PointerEvent,
     info: PanInfo
   ) => {
-    const swipeThreshold = 50; // Quantidade de pixels que o usuário precisa arrastar para mudar de slide
+    const swipeThreshold = 50;
     if (info.offset.x < -swipeThreshold) {
       nextSlide();
     } else if (info.offset.x > swipeThreshold) {
@@ -61,10 +72,12 @@ export default function PortfolioSection() {
     }
   };
 
+  const project = projects[currentIndex];
+
   return (
     <section
       id="portfolio"
-      className="py-16 md:py-24 bg-[#e4e0d7] text-[#1e1c1c] relative overflow-hidden"
+      className="py-20 md:py-28 bg-[#e4e0d7] text-[#1e1c1c] relative overflow-hidden font-spartan"
     >
       <div className="absolute inset-0 opacity-5 pointer-events-none">
         <motion.div
@@ -85,144 +98,154 @@ export default function PortfolioSection() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mb-10 md:mb-16 space-y-4"
+          className="mb-12 md:mb-16 space-y-4"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#7c3aed]/10 text-[#7c3aed] rounded-full font-bold text-sm border border-[#7c3aed]/20 mx-auto">
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#7c3aed]/10 text-[#7c3aed] rounded-full font-bold text-sm border border-[#7c3aed]/20">
             <Zap size={16} className="text-[#7c3aed] fill-[#7c3aed]" />
-            Soluções Prontas
+            Cases
           </div>
-          <h2 className="text-3xl md:text-5xl font-bold">
-            Sistemas Institucionais
+          <h2 className="text-3xl md:text-5xl font-bold max-w-2xl">
+            Sistemas que já estão em produção
           </h2>
-          <p className="text-lg md:text-xl text-[#5a5753] max-w-2xl mx-auto leading-relaxed">
-            Arraste para o lado ou clique nos botões para explorar nossas
-            inovações corporativas.
+          <p className="text-lg md:text-xl text-[#5a5753] max-w-2xl leading-relaxed font-sans">
+            Cada projeto começa com um problema operacional real. Veja o
+            antes, o que construímos, e o resultado.
           </p>
         </motion.div>
 
-        {/* Container Panorâmico */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
+          initial={{ opacity: 0, scale: 0.97 }}
           whileInView={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="max-w-5xl mx-auto relative group"
+          className="relative"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
           onTouchStart={() => setIsPaused(true)}
           onTouchEnd={() => setIsPaused(false)}
         >
-          <div className="relative w-full h-[550px] md:h-auto md:aspect-[16/9] bg-[#1e1c1c] rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.3)] border border-white/10">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentIndex}
-                initial={{ opacity: 0, x: 50 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -50 }}
-                transition={{ duration: 0.4 }}
-                // Ativando o Drag na horizontal
-                drag="x"
-                dragConstraints={{ left: 0, right: 0 }} // Volta pro centro sozinho se não puxar o suficiente
-                dragElastic={0.8}
-                onDragEnd={handleDragEnd}
-                className="absolute inset-0 cursor-grab active:cursor-grabbing touch-pan-y"
-              >
-                <img
-                  src={projects[currentIndex].image}
-                  alt={projects[currentIndex].title}
-                  className="w-full h-1/2 md:h-full object-cover object-top md:object-center pointer-events-none"
-                />
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentIndex}
+              initial={{ opacity: 0, x: 40 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -40 }}
+              transition={{ duration: 0.4 }}
+              drag="x"
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.6}
+              onDragEnd={handleDragEnd}
+              className="grid lg:grid-cols-[1.1fr_0.9fr] gap-0 rounded-3xl overflow-hidden border border-[#1e1c1c]/10 shadow-[0_20px_50px_rgba(0,0,0,0.12)] bg-white cursor-grab active:cursor-grabbing"
+            >
+              {/* Mockup em "moldura de navegador" */}
+              <div className="relative bg-[#1e1c1c] p-3 md:p-5">
+                <div className="flex items-center gap-1.5 mb-3 px-1">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
+                </div>
+                <div className="relative rounded-xl overflow-hidden aspect-[16/11]">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover object-top pointer-events-none"
+                    draggable={false}
+                  />
+                  <div className="absolute top-0 left-0 w-1.5 h-full bg-[#7c3aed] shadow-[0_0_15px_#7c3aed]" />
+                </div>
+              </div>
 
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1e1c1c] via-[#1e1c1c]/95 md:via-[#1e1c1c]/50 to-transparent opacity-100 pointer-events-none" />
-                <div className="absolute top-0 left-0 w-1.5 md:w-2 h-full bg-[#7c3aed] shadow-[0_0_15px_#7c3aed] pointer-events-none"></div>
+              {/* Conteúdo do case */}
+              <div className="p-6 sm:p-8 md:p-10 flex flex-col justify-center">
+                <div className="flex items-center justify-between mb-4">
+                  <span className="font-mono text-xs text-[#7c3aed] tracking-widest">
+                    CASE {String(currentIndex + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
+                  </span>
+                  <span className="font-mono text-xs text-[#5a5753]">{project.role}</span>
+                </div>
 
-                {/* Conteúdo Overlay */}
-                <div className="absolute inset-0 z-10 flex flex-col justify-end p-5 sm:p-8 md:p-12 pointer-events-none">
-                  <div className="max-w-3xl pointer-events-auto">
-                    <motion.h3
-                      initial={{ y: 20, opacity: 0 }}
-                      animate={{ y: 0, opacity: 1 }}
-                      transition={{ delay: 0.2 }}
-                      className="text-2xl sm:text-3xl md:text-5xl font-bold text-white mb-3 md:mb-4 leading-tight"
-                    >
-                      {projects[currentIndex].title}
-                    </motion.h3>
+                <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6 leading-tight">
+                  {project.title}
+                </h3>
 
-                    <motion.p
-                      initial={{ y: 20, opacity: 0 }}
-                      animate={{ y: 0, opacity: 1 }}
-                      transition={{ delay: 0.3 }}
-                      className="text-[#d4d0c8] mb-5 md:mb-6 text-sm sm:text-base md:text-lg leading-relaxed line-clamp-3 md:line-clamp-none select-none"
-                    >
-                      {projects[currentIndex].description}
-                    </motion.p>
-
-                    <motion.div
-                      initial={{ y: 20, opacity: 0 }}
-                      animate={{ y: 0, opacity: 1 }}
-                      transition={{ delay: 0.4 }}
-                      className="flex flex-wrap gap-2 mb-6 md:mb-8"
-                    >
-                      {projects[currentIndex].tags.map((tag, i) => (
-                        <span
-                          key={i}
-                          className="px-3 md:px-4 py-1.5 bg-[#7c3aed]/20 text-white text-[10px] sm:text-xs md:text-sm rounded-full border border-[#7c3aed]/30 font-medium"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </motion.div>
-
-                    <motion.div
-                      initial={{ y: 20, opacity: 0 }}
-                      animate={{ y: 0, opacity: 1 }}
-                      transition={{ delay: 0.5 }}
-                      className="flex flex-col sm:flex-row gap-3 md:gap-4"
-                    >
-                      <a
-                        href={projects[currentIndex].demoLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex-1 sm:flex-none flex justify-center items-center gap-2 px-6 md:px-8 py-3.5 md:py-4 bg-[#7c3aed] text-white rounded-xl text-sm md:text-base font-semibold hover:bg-[#6d28d9] transition-all duration-300 shadow-lg"
-                      >
-                        Agendar Demo <MessageCircle size={18} />
-                      </a>
-                      <a
-                        href={projects[currentIndex].detailsLink}
-                        className="flex-1 sm:flex-none flex justify-center items-center gap-2 px-6 md:px-8 py-3.5 md:py-4 border border-white/20 text-white rounded-xl text-sm md:text-base font-semibold hover:bg-white/10 transition-all duration-300 backdrop-blur-sm"
-                      >
-                        Ver Estudo de Caso <FileText size={18} />
-                      </a>
-                    </motion.div>
+                <div className="space-y-4 mb-6">
+                  <div className="flex gap-3">
+                    <Target size={18} className="text-[#7c3aed] mt-0.5 flex-shrink-0" />
+                    <p className="text-sm sm:text-base text-[#5a5753] leading-relaxed font-sans">
+                      <span className="font-semibold text-[#1e1c1c]">Desafio: </span>
+                      {project.challenge}
+                    </p>
+                  </div>
+                  <div className="flex gap-3">
+                    <Lightbulb size={18} className="text-[#7c3aed] mt-0.5 flex-shrink-0" />
+                    <p className="text-sm sm:text-base text-[#5a5753] leading-relaxed font-sans">
+                      <span className="font-semibold text-[#1e1c1c]">Solução: </span>
+                      {project.solution}
+                    </p>
+                  </div>
+                  <div className="flex gap-3 items-center bg-[#7c3aed]/5 border border-[#7c3aed]/20 rounded-xl px-4 py-3">
+                    <TrendingUp size={18} className="text-[#7c3aed] flex-shrink-0" />
+                    <p className="text-sm sm:text-base font-semibold text-[#1e1c1c] font-mono">
+                      {project.result}
+                    </p>
                   </div>
                 </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
+
+                <div className="flex flex-wrap gap-2 mb-8">
+                  {project.tags.map((tag, i) => (
+                    <span
+                      key={i}
+                      className="px-3 py-1.5 bg-[#1e1c1c]/5 text-[#1e1c1c] text-xs rounded-full border border-[#1e1c1c]/10 font-mono"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <a
+                    href={project.demoLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 sm:flex-none flex justify-center items-center gap-2 px-6 py-3.5 bg-[#7c3aed] text-white rounded-xl text-sm font-semibold hover:bg-[#6d28d9] transition-all duration-300 shadow-lg"
+                  >
+                    Agendar Demo <MessageCircle size={18} />
+                  </a>
+                  <a
+                    href={project.detailsLink}
+                    className="flex-1 sm:flex-none flex justify-center items-center gap-2 px-6 py-3.5 border border-[#1e1c1c]/15 text-[#1e1c1c] rounded-xl text-sm font-semibold hover:bg-[#1e1c1c]/5 transition-all duration-300"
+                  >
+                    Ver Estudo de Caso <FileText size={18} />
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
 
           {/* Setas e Dots */}
           <button
             onClick={prevSlide}
-            className="hidden md:flex absolute z-20 left-4 top-1/2 -translate-y-1/2 w-12 h-12 items-center justify-center rounded-full bg-[#1e1c1c]/50 text-white border border-white/20 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity hover:bg-[#7c3aed] cursor-pointer"
+            aria-label="Case anterior"
+            className="hidden md:flex absolute z-20 -left-5 top-1/2 -translate-y-1/2 w-12 h-12 items-center justify-center rounded-full bg-[#1e1c1c] text-white shadow-lg hover:bg-[#7c3aed] transition-colors cursor-pointer"
           >
-            <ChevronLeft size={24} />
+            <ChevronLeft size={22} />
           </button>
           <button
             onClick={nextSlide}
-            className="hidden md:flex absolute z-20 right-4 top-1/2 -translate-y-1/2 w-12 h-12 items-center justify-center rounded-full bg-[#1e1c1c]/50 text-white border border-white/20 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity hover:bg-[#7c3aed] cursor-pointer"
+            aria-label="Próximo case"
+            className="hidden md:flex absolute z-20 -right-5 top-1/2 -translate-y-1/2 w-12 h-12 items-center justify-center rounded-full bg-[#1e1c1c] text-white shadow-lg hover:bg-[#7c3aed] transition-colors cursor-pointer"
           >
-            <ChevronRight size={24} />
+            <ChevronRight size={22} />
           </button>
 
-          <div className="absolute z-20 -bottom-6 md:-bottom-8 left-1/2 -translate-x-1/2 flex gap-2 md:gap-3">
+          <div className="mt-6 flex justify-center gap-3">
             {projects.map((_, idx) => (
               <button
                 key={idx}
                 onClick={() => setCurrentIndex(idx)}
-                className={`transition-all duration-300 rounded-full h-1.5 md:h-2 cursor-pointer ${
-                  currentIndex === idx
-                    ? "w-6 md:w-8 bg-[#7c3aed]"
-                    : "w-1.5 md:w-2 bg-[#d4d0c8]/50"
+                aria-label={`Ir para case ${idx + 1}`}
+                className={`transition-all duration-300 rounded-full h-1.5 cursor-pointer ${
+                  currentIndex === idx ? "w-8 bg-[#7c3aed]" : "w-1.5 bg-[#1e1c1c]/20"
                 }`}
               />
             ))}

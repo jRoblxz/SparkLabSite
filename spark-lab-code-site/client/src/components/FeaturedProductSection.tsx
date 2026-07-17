@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Target, Activity, ShieldCheck, ArrowRight } from "lucide-react";
+import "@fontsource/league-spartan/700.css";
 
 export default function FeaturedProductSection() {
   const benefits = [
@@ -24,10 +25,9 @@ export default function FeaturedProductSection() {
   ];
 
   return (
-    <section className="py-24 bg-[#e4e0d7] text-[#1e1c1c] relative overflow-hidden">
+    <section className="py-20 md:py-28 bg-[#e4e0d7] text-[#1e1c1c] relative overflow-hidden font-spartan">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Conteúdo Textual */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -44,7 +44,7 @@ export default function FeaturedProductSection() {
               <span className="text-[#7c3aed]">Inteligência Artificial.</span>
             </h2>
 
-            <p className="text-lg text-[#5a5753] leading-relaxed">
+            <p className="text-lg text-[#5a5753] leading-relaxed font-sans">
               Deixamos o processo de "peneiras" e avaliações desportivas mais
               justo e tecnológico. Terceirize a avaliação do seu clube connosco
               e receba dados precisos de cada atleta através da nossa tecnologia
@@ -61,7 +61,7 @@ export default function FeaturedProductSection() {
                     </div>
                     <div>
                       <h4 className="text-xl font-bold">{benefit.title}</h4>
-                      <p className="text-[#5a5753]">{benefit.description}</p>
+                      <p className="text-[#5a5753] font-sans">{benefit.description}</p>
                     </div>
                   </div>
                 );
@@ -81,7 +81,6 @@ export default function FeaturedProductSection() {
             </div>
           </motion.div>
 
-          {/* Área Visual / Mockup */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -90,7 +89,6 @@ export default function FeaturedProductSection() {
             className="relative"
           >
             <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/50 bg-[#1e1c1c] aspect-video">
-              {/* Utilize a imagem do Tracking/Yolo aqui */}
               <img
                 src="/tracking.png"
                 alt="Dashboard de Análise Desportiva"
@@ -99,7 +97,6 @@ export default function FeaturedProductSection() {
               <div className="absolute inset-0 bg-gradient-to-tr from-[#7c3aed]/30 to-transparent"></div>
             </div>
 
-            {/* Card Flutuante de Estatística */}
             <motion.div
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
@@ -110,10 +107,10 @@ export default function FeaturedProductSection() {
                   <Target size={24} className="text-green-600" />
                 </div>
                 <div>
-                  <p className="text-sm text-[#5a5753] font-medium">
+                  <p className="text-sm text-[#5a5753] font-medium font-sans">
                     Precisão do Rastreio
                   </p>
-                  <p className="text-2xl font-bold text-[#1e1c1c]">98.5%</p>
+                  <p className="text-2xl font-bold text-[#1e1c1c] font-mono">98.5%</p>
                 </div>
               </div>
             </motion.div>

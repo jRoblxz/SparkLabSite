@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion';
 import { Code2 } from 'lucide-react';
+import SparkDivider from '@/components/SparkDivider';
+import "@fontsource/league-spartan/700.css";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -54,7 +56,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#1e1c1c] text-[#e4e0d7] py-16 relative overflow-hidden">
+    <footer className="bg-[#1e1c1c] text-[#e4e0d7] pt-4 pb-16 relative overflow-hidden font-spartan">
       {/* Animated Background */}
       <div className="absolute inset-0 overflow-hidden opacity-5">
         <motion.div
@@ -63,6 +65,8 @@ export default function Footer() {
           transition={{ duration: 12, repeat: Infinity as any }}
         />
       </div>
+
+      <SparkDivider tone="dark" className="mb-6" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
@@ -78,7 +82,7 @@ export default function Footer() {
               <Code2 size={28} className="text-[#7c3aed]" />
               <span className="text-2xl font-bold">Spark</span>
             </div>
-            <p className="text-[#d4d0c8]">
+            <p className="text-[#d4d0c8] font-sans">
               Transformando ideias em soluções de software inovadoras e escaláveis.
             </p>
           </motion.div>
@@ -93,7 +97,7 @@ export default function Footer() {
                     <motion.a
                       href={link.href}
                       whileHover={{ x: 5 }}
-                      className="text-[#d4d0c8] hover:text-[#7c3aed] transition-colors duration-300"
+                      className="text-[#d4d0c8] hover:text-[#7c3aed] transition-colors duration-300 font-sans"
                     >
                       {link.name}
                     </motion.a>
@@ -121,7 +125,7 @@ export default function Footer() {
           viewport={{ once: true }}
           className="flex flex-col md:flex-row justify-between items-center"
         >
-          <motion.p variants={itemVariants} className="text-[#d4d0c8]">
+          <motion.p variants={itemVariants} className="text-[#d4d0c8] font-sans">
             © {currentYear} Spark. Todos os direitos reservados.
           </motion.p>
 
@@ -132,21 +136,21 @@ export default function Footer() {
             <motion.a
               href="#"
               whileHover={{ scale: 1.1 }}
-              className="text-[#d4d0c8] hover:text-[#7c3aed] transition-colors duration-300"
+              className="text-[#d4d0c8] hover:text-[#7c3aed] transition-colors duration-300 font-sans"
             >
               Privacidade
             </motion.a>
             <motion.a
               href="#"
               whileHover={{ scale: 1.1 }}
-              className="text-[#d4d0c8] hover:text-[#7c3aed] transition-colors duration-300"
+              className="text-[#d4d0c8] hover:text-[#7c3aed] transition-colors duration-300 font-sans"
             >
               Termos
             </motion.a>
             <motion.a
               href="#"
               whileHover={{ scale: 1.1 }}
-              className="text-[#d4d0c8] hover:text-[#7c3aed] transition-colors duration-300"
+              className="text-[#d4d0c8] hover:text-[#7c3aed] transition-colors duration-300 font-sans"
             >
               Cookies
             </motion.a>

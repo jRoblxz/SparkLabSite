@@ -1,5 +1,8 @@
 import { motion, Variants } from 'framer-motion';
 import { ArrowRight, Code2, Zap } from 'lucide-react';
+import "@fontsource/league-spartan/400.css";
+import "@fontsource/league-spartan/500.css";
+import "@fontsource/league-spartan/700.css";
 
 export default function HeroSection() {
   const containerVariants: Variants = {
@@ -12,10 +15,20 @@ export default function HeroSection() {
     visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
   };
 
+  // TODO: trocar pelos números reais da SparkLab assim que estiverem definidos
+  const stats = [
+    { value: "50+", label: "Projetos entregues" },
+    { value: "15+", label: "Clientes atendidos" },
+    { value: "3", label: "Frentes de atuação" },
+    { value: "100%", label: "Sob medida" },
+  ];
+
+  const stack = ["React", "React Native", "PHP / Laravel", "Python", "OpenCV", "YOLO", "Tailwind CSS"];
+
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center justify-center bg-[#1e1c1c] text-[#e4e0d7] pt-20 relative overflow-hidden"
+      className="min-h-screen flex flex-col justify-center bg-[#1e1c1c] text-[#e4e0d7] pt-28 pb-10 relative overflow-hidden font-spartan"
     >
       {/* Background Pattern - Modernized and Subtle */}
       <div className="absolute inset-0 z-0 overflow-hidden opacity-10">
@@ -36,7 +49,7 @@ export default function HeroSection() {
         />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -46,20 +59,25 @@ export default function HeroSection() {
           {/* Content - Flutuando em um Glass Card */}
           <motion.div
             variants={itemVariants}
-            className="space-y-6 bg-white/5 p-10 rounded-3xl border border-white/10 backdrop-blur-xl shadow-2xl shadow-purple-900/10"
+            className="space-y-7 bg-white/5 p-8 md:p-11 rounded-3xl border border-white/10 backdrop-blur-xl shadow-2xl shadow-purple-900/10"
           >
-            <h1 className="text-5xl md:text-6xl font-bold leading-tight">
+            <div className="inline-flex items-center gap-2 font-mono text-xs md:text-sm text-[#a78bfa] tracking-tight">
+              <span className="text-[#7c3aed]">//</span> desenvolvimento_de_software.sob_medida()
+            </div>
+
+            <h1 className="text-[2.75rem] leading-[1.05] sm:text-6xl md:text-6xl font-bold tracking-tight">
               Código que resolve.{" "}
-              <span className="text-[#7c3aed] relative">
+              <span className="text-[#7c3aed] relative inline-block">
                 Software que transforma.
                 <span className="absolute bottom-1 left-0 w-full h-1 bg-[#7c3aed]"></span>
               </span>
             </h1>
-            <p className="text-xl text-[#d4d0c8] leading-relaxed">
-              Inovação técnica e design estratégico para dar vida à sua visão
-              digital. Criamos sistemas inteligentes e interfaces que engajam.
+            <p className="text-lg md:text-xl text-[#d4d0c8] leading-relaxed font-sans">
+              Projetamos e construímos sistemas, sites e aplicativos sob medida
+              para empresas que precisam de tecnologia sólida — não de mais uma
+              promessa genérica.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 pt-4">
+            <div className="flex flex-col sm:flex-row gap-4 pt-2">
               <motion.a
                 whileHover={{
                   scale: 1.05,
@@ -126,6 +144,51 @@ export default function HeroSection() {
             </motion.div>
           </motion.div>
         </motion.div>
+
+        {/* Stats strip — prova de impacto, tipografia mono como um "console.log" de resultados */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          viewport={{ once: true }}
+          className="mt-14 md:mt-20 grid grid-cols-2 md:grid-cols-4 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl overflow-hidden"
+        >
+          {stats.map((stat, i) => (
+            <div
+              key={i}
+              className={`flex flex-col items-center justify-center text-center py-6 px-4 ${
+                i !== 0 ? "border-l border-white/10" : ""
+              } ${i === 2 ? "border-t md:border-t-0 border-white/10" : ""} ${
+                i === 3 ? "border-t md:border-t-0 border-white/10" : ""
+              }`}
+            >
+              <span className="font-mono text-3xl md:text-4xl font-bold text-white [text-shadow:0_0_20px_rgba(124,58,237,0.5)]">
+                {stat.value}
+              </span>
+              <span className="mt-1 text-xs md:text-sm text-[#a39d92] tracking-wide">
+                {stat.label}
+              </span>
+            </div>
+          ))}
+        </motion.div>
+
+        {/* Tech marquee */}
+        <div className="mt-8 relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+          <motion.div
+            className="flex gap-3 w-max"
+            animate={{ x: ["0%", "-50%"] }}
+            transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
+          >
+            {[...stack, ...stack].map((item, i) => (
+              <span
+                key={i}
+                className="font-mono text-xs md:text-sm text-[#a39d92] border border-white/10 rounded-full px-4 py-2 whitespace-nowrap"
+              >
+                {item}
+              </span>
+            ))}
+          </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 import { motion, Variants } from 'framer-motion';
 import { Code2, Smartphone, Database, ScanEye, Zap } from "lucide-react";
+import "@fontsource/league-spartan/700.css";
 
 export default function ServicesSection() {
   const services = [
@@ -46,7 +47,7 @@ export default function ServicesSection() {
   return (
     <section
       id="services"
-      className="py-24 bg-[#1e1c1c] text-[#e4e0d7] relative overflow-hidden"
+      className="py-20 md:py-28 bg-[#1e1c1c] text-[#e4e0d7] relative overflow-hidden font-spartan"
     >
       {/* Background Texture - Modernized Grid */}
       <div className="absolute inset-0 z-0 opacity-10">
@@ -68,12 +69,15 @@ export default function ServicesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mb-16 space-y-4"
+          className="mb-16 md:mb-20 space-y-4"
         >
-          <h2 className="text-4xl md:text-5xl font-bold">
-            Especialidades da <span className="text-[#7c3aed]">SparkLab</span>
+          <p className="font-mono text-xs tracking-[0.2em] text-[#7c3aed] uppercase">
+            Especialidades
+          </p>
+          <h2 className="text-4xl md:text-5xl font-bold max-w-2xl">
+            O que a SparkLab constrói
           </h2>
-          <p className="text-xl text-[#5a5753] max-w-2xl mx-auto leading-relaxed">
+          <p className="text-lg md:text-xl text-[#a39d92] max-w-2xl leading-relaxed font-sans">
             Foco técnico em tecnologias modernas para entregar produtos digitais
             sólidos, performáticos e escaláveis.
           </p>
@@ -84,39 +88,40 @@ export default function ServicesSection() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid md:grid-cols-2 lg:grid-cols-4 gap-8"
+          className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
         >
           {services.map((service, index) => {
             const Icon = service.icon;
             return (
               <motion.div
-                whileHover={{ y: -10, scale: 1.02 }}
-                // Adicionei shadow-glow personalizado
-                className="bg-[#e4e0d7] p-10 rounded-2xl border border-[#e4e0d7] hover:border-[#7c3aed] transition-all duration-300 cursor-pointer shadow-xl hover:shadow-[0_0_30px_-5px_rgba(124,58,237,0.3)] group"
+                key={index}
+                variants={cardVariants}
+                whileHover={{ y: -8 }}
+                className="bg-[#e4e0d7] p-8 lg:p-9 rounded-2xl border border-[#e4e0d7] hover:border-[#7c3aed] transition-all duration-300 cursor-pointer shadow-xl hover:shadow-[0_0_30px_-5px_rgba(124,58,237,0.3)] group flex flex-col"
               >
                 <motion.div
-                  className="w-16 h-16 rounded-xl flex items-center justify-center mb-8 border transition-all duration-300"
+                  className="w-14 h-14 rounded-xl flex items-center justify-center mb-7 border transition-all duration-300"
                   style={{
                     backgroundColor: `${service.color}15`,
                     borderColor: `${service.color}30`,
                   }}
-                  whileHover={{ scale: 1.1, rotate: [0, -10, 10, 0] }} // Faísca mais dinâmica
+                  whileHover={{ scale: 1.1, rotate: [0, -10, 10, 0] }}
                 >
-                  <Icon size={32} style={{ color: service.color }} />
+                  <Icon size={28} style={{ color: service.color }} />
                 </motion.div>
 
-                <h3 className="text-2xl font-bold mb-4 text-[#1e1c1c] flex items-center gap-2">
+                <h3 className="text-xl lg:text-2xl font-bold mb-3 text-[#1e1c1c] flex items-start gap-2">
                   {service.title}{" "}
-                  <Zap size={20} className="text-[#7c3aed] opacity-50" />
+                  <Zap size={18} className="text-[#7c3aed] opacity-50 mt-1 flex-shrink-0" />
                 </h3>
-                <p className="text-[#5a5753] leading-relaxed">
+                <p className="text-[#5a5753] leading-relaxed font-sans text-sm lg:text-base flex-1">
                   {service.description}
                 </p>
 
                 <motion.div
-                  className="mt-8 h-1 rounded-full group-hover:scale-x-110 transition-transform origin-left"
+                  className="mt-7 h-1 rounded-full origin-left"
                   style={{ backgroundColor: service.color }}
-                  initial={{ width: 0 }}
+                  initial={{ width: "20%" }}
                   whileHover={{ width: "100%" }}
                   transition={{ duration: 0.3 }}
                 />

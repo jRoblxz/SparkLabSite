@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Target, Eye, Heart, Zap } from "lucide-react";
 import Joao from "@/components/assets/Images/joao.png";
+import "@fontsource/league-spartan/700.css";
 
 export default function AboutSection() {
   const values = [
@@ -27,7 +28,7 @@ export default function AboutSection() {
   return (
     <section
       id="about"
-      className="py-24 bg-[#1e1c1c] text-[#e4e0d7] relative overflow-hidden"
+      className="py-20 md:py-28 bg-[#1e1c1c] text-[#e4e0d7] relative overflow-hidden font-spartan"
     >
       {/* Background - Brilho Roxo de Faísca */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
@@ -53,7 +54,6 @@ export default function AboutSection() {
               alt="João Roblez"
               className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
             />
-            {/* Gradiente elétrico */}
             <div className="absolute inset-0 bg-gradient-to-t from-[#1e1c1c] via-[#1e1c1c]/40 to-transparent opacity-90 transition-opacity group-hover:opacity-80"></div>
             <div className="absolute bottom-0 left-0 w-full h-1.5 bg-[#7c3aed] shadow-[0_0_20px_#7c3aed] transition-all group-hover:h-3"></div>
             <div className="absolute bottom-8 left-8 text-white z-10">
@@ -61,7 +61,7 @@ export default function AboutSection() {
                 João Roblez{" "}
                 <Zap size={24} className="text-[#7c3aed] fill-[#7c3aed]" />
               </h3>
-              <p className="text-[#d4d0c8]">Desenvolvedor & Fundador</p>
+              <p className="text-[#d4d0c8] font-sans">Desenvolvedor & Fundador</p>
             </div>
           </motion.div>
 
@@ -72,11 +72,14 @@ export default function AboutSection() {
             viewport={{ once: true }}
             className="space-y-6"
           >
+            <p className="font-mono text-xs tracking-[0.2em] text-[#7c3aed] uppercase">
+              Sobre a SparkLab
+            </p>
             <h2 className="text-4xl md:text-5xl font-bold leading-tight">
               Construindo software{" "}
               <span className="text-[#7c3aed]">com propósito.</span>
             </h2>
-            <p className="text-lg text-[#d4d0c8] leading-relaxed">
+            <p className="text-lg text-[#d4d0c8] leading-relaxed font-sans">
               Minha jornada com tecnologia vai muito além de escrever código.
               Atuando profissionalmente no desenvolvimento de sistemas
               educacionais e na gestão de laboratórios de inovação e tecnologia
@@ -84,7 +87,7 @@ export default function AboutSection() {
               aquele que resolve problemas reais e potencializa as capacidades
               do usuário.
             </p>
-            <p className="text-lg text-[#d4d0c8] leading-relaxed">
+            <p className="text-lg text-[#d4d0c8] leading-relaxed font-sans">
               Através da SparkLab, trago uma visão pragmática e corporativa:
               construo sistemas institucionais complexos em PHP/Laravel,
               interfaces modernas e responsivas em React, e soluções de alto
@@ -94,7 +97,7 @@ export default function AboutSection() {
           </motion.div>
         </div>
 
-        {/* Missão, Visão e Valores - Cards Iluminados (Spark-border effect na classe) */}
+        {/* Missão, Visão e Valores - Cards Iluminados */}
         <div className="grid md:grid-cols-3 gap-8">
           {values.map((item, index) => {
             const Icon = item.icon;
@@ -107,7 +110,6 @@ export default function AboutSection() {
                 viewport={{ once: true }}
                 className="bg-[#242222] p-10 rounded-2xl border border-white/5 hover:border-[#7c3aed]/50 group transition-all duration-300 shadow-lg hover:shadow-[0_0_30px_-5px_rgba(124,58,237,0.3)] relative overflow-hidden"
               >
-                {/* Efeito de brilho de fundo no hover */}
                 <div className="absolute inset-0 bg-gradient-to-b from-[#7c3aed]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
                 <div className="relative z-10">
@@ -124,7 +126,7 @@ export default function AboutSection() {
                       className="text-[#7c3aed] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                     />
                   </h3>
-                  <p className="text-[#d4d0c8] leading-relaxed">
+                  <p className="text-[#d4d0c8] leading-relaxed font-sans">
                     {item.description}
                   </p>
                 </div>

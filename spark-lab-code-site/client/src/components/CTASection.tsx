@@ -122,6 +122,9 @@ export default function CTASection() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
+          <p className="font-mono text-xs tracking-[0.2em] text-[#7c3aed] uppercase mb-4">
+            Vamos conversar
+          </p>
           <h2 className="text-4xl md:text-5xl font-bold text-[#1e1c1c] mb-4 flex items-center justify-center gap-3">
             <Zap className="text-[#7c3aed] fill-[#7c3aed]" /> {t.contact.title}
           </h2>

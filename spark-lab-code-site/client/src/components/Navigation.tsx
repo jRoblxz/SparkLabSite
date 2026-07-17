@@ -1,14 +1,22 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import { Menu, X, Zap } from "lucide-react";
 import { useLocation } from "wouter";
+import "@fontsource/league-spartan/500.css";
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [, navigate] = useLocation();
 
-  // Detecta o scroll para aplicar o efeito "Glass" apenas quando a página desce
+  // Barra de progresso do scroll — reforça o motivo "spark" como fio condutor da navegação
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 200,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
@@ -52,12 +60,18 @@ export default function Navigation() {
 
   return (
     <nav
-      className={`fixed top-0 w-full z-50 transition-all duration-500 ease-in-out ${
+      className={`fixed top-0 w-full z-50 transition-all duration-500 ease-in-out font-spartan ${
         scrolled || isOpen
           ? "bg-[#1e1c1c]/80 backdrop-blur-lg border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.5)] py-2"
           : "bg-transparent border-b border-transparent py-4"
       }`}
     >
+      {/* Spark progress line */}
+      <motion.div
+        style={{ scaleX }}
+        className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#7c3aed] origin-left shadow-[0_0_8px_#7c3aed]"
+      />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16 md:h-20">
           {/* Logo com animação de pulso sutil no hover */}
