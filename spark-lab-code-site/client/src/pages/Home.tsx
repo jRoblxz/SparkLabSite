@@ -1,6 +1,7 @@
 import Navigation from '@/components/Navigation';
 import HeroSection from '@/components/HeroSection';
 import ServicesSection from '@/components/ServicesSection';
+import WhyUsSection from '@/components/WhyUsSection';
 import PortfolioSection from '@/components/PortfolioSection';
 import SocialProofSection from '@/components/SocialProofSection';
 import CTASection from '@/components/CTASection';
@@ -16,10 +17,11 @@ export default function Home() {
         <HeroSection />
         <FeaturedProductSection />
         <ServicesSection />
+        <WhyUsSection />
         <PortfolioSection />
         <SocialProofSection />
         <AboutSection />
-        <CTASection />
+        {/* <CTASection /> */}
       </main>
       <Footer />
     </div>

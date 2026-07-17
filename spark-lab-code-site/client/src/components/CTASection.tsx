@@ -4,10 +4,8 @@ import { useState } from "react";
 import "@fontsource/league-spartan/400.css";
 import "@fontsource/league-spartan/500.css";
 import "@fontsource/league-spartan/700.css";
-import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function CTASection() {
-  const { t } = useLanguage();
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -73,13 +71,13 @@ export default function CTASection() {
   const contactInfo = [
     {
       icon: Mail,
-      label: t.contact.labels.email,
+      label: "Email",
       value: "contato@sparklab.dev.br",
       href: "mailto:contato@sparklab.dev.br",
     },
     {
       icon: Phone,
-      label: t.contact.labels.phone,
+      label: "Telefone",
       value: "+55 (18) 99665-3079",
       href: "tel:+5518996653079",
     },
@@ -91,10 +89,16 @@ export default function CTASection() {
     },
     {
       icon: MapPin,
-      label: t.contact.labels.location,
+      label: "Localização",
       value: "Presidente Prudente, SP - Brasil",
       href: "#",
     },
+  ];
+
+  const formFields = [
+    { id: "name", type: "text", label: "Nome", placeholder: "Seu nome" },
+    { id: "email", type: "email", label: "Email", placeholder: "seu@email.com" },
+    { id: "Subject", type: "text", label: "Assunto", placeholder: "Digite o assunto..." },
   ];
 
   return (
@@ -126,10 +130,10 @@ export default function CTASection() {
             Vamos conversar
           </p>
           <h2 className="text-4xl md:text-5xl font-bold text-[#1e1c1c] mb-4 flex items-center justify-center gap-3">
-            <Zap className="text-[#7c3aed] fill-[#7c3aed]" /> {t.contact.title}
+            <Zap className="text-[#7c3aed] fill-[#7c3aed]" /> Vamos Trabalhar Juntos
           </h2>
           <p className="text-lg text-[#5a5753] max-w-2xl mx-auto">
-            {t.contact.subtitle}
+            Tem um projeto em mente? Entre em contato conosco e vamos transformar suas ideias em realidade
           </p>
         </motion.div>
 
@@ -142,7 +146,7 @@ export default function CTASection() {
             className="space-y-8"
           >
             <h3 className="text-2xl font-bold text-[#1e1c1c] mb-6">
-              {t.contact.infoTitle}
+              Informações de Contato
             </h3>
 
             {contactInfo.map((info, index) => {
@@ -178,7 +182,7 @@ export default function CTASection() {
               viewport={{ once: true }}
             >
               <p className="text-sm font-medium text-[#5a5753] mb-4">
-                {t.contact.socialTitle}
+                Siga-nos nas redes sociais
               </p>
               <div className="flex gap-4">
                 {/* Redes Sociais */}
@@ -202,7 +206,7 @@ export default function CTASection() {
                 </a>
                 <button
                   onClick={handleCopyEmail}
-                  title={copied ? t.hero.emailCopied : t.hero.copyEmail}
+                  title={copied ? "E-mail copiado!" : "Copiar e-mail"}
                   className="cursor-pointer group relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-lg bg-[#131212] transition-colors border-none"
                 >
                   <span
@@ -274,34 +278,26 @@ export default function CTASection() {
             onSubmit={handleSubmit}
             className="space-y-6 bg-[#1e1c1c] p-8 md:p-10 rounded-3xl shadow-2xl border-t-4 border-[#7c3aed]"
           >
-            {["name", "email", "Subject"].map(field => (
-              <div key={field}>
+            {formFields.map(field => (
+              <div key={field.id}>
                 <label className="block text-sm font-bold text-[#e4e0d7] mb-2">
-                  {
-                    t.contact.form[
-                      `${field}Label` as keyof typeof t.contact.form
-                    ]
-                  }
+                  {field.label}
                 </label>
                 <input
-                  type={field === "email" ? "email" : "text"}
-                  name={field}
-                  value={formData[field as keyof typeof formData]}
+                  type={field.type}
+                  name={field.id}
+                  value={formData[field.id as keyof typeof formData]}
                   onChange={handleChange}
                   required
                   className="w-full px-5 py-3 bg-[#2a2828] border border-white/10 text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7c3aed] transition-all"
-                  placeholder={
-                    t.contact.form[
-                      `${field}Placeholder` as keyof typeof t.contact.form
-                    ]
-                  }
+                  placeholder={field.placeholder}
                 />
               </div>
             ))}
 
             <div>
               <label className="block text-sm font-bold text-[#e4e0d7] mb-2">
-                {t.contact.form.messageLabel}
+                Mensagem
               </label>
               <textarea
                 name="message"
@@ -310,7 +306,7 @@ export default function CTASection() {
                 required
                 rows={4}
                 className="w-full px-5 py-3 bg-[#2a2828] border border-white/10 text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7c3aed] transition-all resize-none"
-                placeholder={t.contact.form.messagePlaceholder}
+                placeholder="Descreva seu projeto..."
               />
             </div>
 
@@ -336,7 +332,7 @@ export default function CTASection() {
               disabled={loading}
               className="w-full py-4 bg-[#7c3aed] text-white font-bold rounded-xl hover:bg-[#6d28d9] transition-all flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(124,58,237,0.3)]"
             >
-              {loading ? "Enviando..." : t.contact.form.btnSubmit}
+              {loading ? "Enviando..." : "Enviar Mensagem"}
               <Zap size={20} fill="white" />
             </motion.button>
           </motion.form>

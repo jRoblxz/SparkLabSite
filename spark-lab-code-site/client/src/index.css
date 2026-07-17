@@ -133,6 +133,41 @@
   }
 }
 
+/* ========================================================
+   CUSTOMIZAÇÃO DA BARRA DE ROLAGEM (SCROLLBAR) SPARKLAB
+   ======================================================== */
+
+/* Largura da barra vertical e altura da barra horizontal */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+/* O "trilho" (fundo) da barra de rolagem */
+::-webkit-scrollbar-track {
+  background: #151414; /* Tom bem escuro para fundir com o site */
+  border-left: 1px solid rgba(255, 255, 255, 0.05); /* Leve separação */
+}
+
+/* A barra em si (que você clica e arrasta) */
+::-webkit-scrollbar-thumb {
+  background: #4c1d95; /* Roxo mais fechado e elegante */
+  border-radius: 10px; /* Deixa arredondada */
+  /* Criamos uma "falsa margem" usando borda com a mesma cor do trilho */
+  border: 2px solid #151414; 
+}
+
+/* O efeito ao passar o mouse por cima da barra */
+::-webkit-scrollbar-thumb:hover {
+  background: #7c3aed; /* Acende para o roxo principal da SparkLab */
+}
+
+/* Estilização para o Firefox (que usa propriedades diferentes) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #4c1d95 #151414;
+}
+
 @layer components {
   /**
    * Custom container utility that centers content and adds responsive padding.
@@ -175,54 +210,28 @@
     }
   }
 
-  /* ========================================================
-   CUSTOMIZAÇÃO DO WIDGET DE TRADUÇÃO (GTRANSLATE)
-   COLOQUE ISSO NO FINAL DO ARQUIVO, FORA DE QUALQUER @LAYER
+ /* ========================================================
+   FORÇAR O GTRANSLATE FLUTUANTE A FICAR NA NAVBAR
    ======================================================== */
+.gtranslate_wrapper {
+  position: relative;
+  display: inline-flex;
+}
 
-  /* Container principal - Força fundo escuro e bordas arredondadas */
-  .gtranslate_wrapper .gt_float_switcher {
-    background-color: #1e1c1c !important;
-    background: #1e1c1c !important;
-    border-radius: 8px !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4) !important;
-  }
+/* Anula o comportamento "fixed" padrão do widget */
+.gtranslate_wrapper .gt_float_switcher {
+  position: relative !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+}
 
-  /* O botão fechado (onde mostra o idioma atual) */
-  .gtranslate_wrapper .gt_float_switcher .gt_selected {
-    background-color: #1e1c1c !important;
-  }
-
-  /* O texto do botão fechado e a cor da fonte */
-  .gtranslate_wrapper .gt_float_switcher .gt_selected a {
-    background-color: #1e1c1c !important;
-    color: #e4e0d7 !important;
-  }
-
-  /* A setinha ao lado da bandeira - Inverte para ficar branca */
-  .gtranslate_wrapper
-    .gt_float_switcher
-    .gt_selected
-    a.gt_float_switcher_arrow {
-    filter: brightness(0) invert(1) !important;
-  }
-
-  /* O menu aberto com as opções de idioma */
-  .gtranslate_wrapper .gt_float_switcher .gt_options {
-    background-color: #1e1c1c !important;
-    border-radius: 8px !important;
-  }
-
-  /* Os textos dentro do menu aberto */
-  .gtranslate_wrapper .gt_float_switcher .gt_options a {
-    color: #e4e0d7 !important;
-    transition: all 0.2s ease !important;
-  }
-
-  /* O efeito hover (passar o mouse) nas opções */
-  .gtranslate_wrapper .gt_float_switcher .gt_options a:hover {
-    background-color: #7c3aed !important;
-    color: #ffffff !important;
-  }
+/* Faz o menu com os idiomas abrir para BAIXO (já que agora ele fica no topo) */
+.gtranslate_wrapper .gt_float_switcher .gt_options {
+  bottom: auto !important;
+  top: 100% !important;
+  margin-top: 8px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4) !important;
+}
 }

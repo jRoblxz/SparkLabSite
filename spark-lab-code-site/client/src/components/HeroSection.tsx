@@ -16,12 +16,18 @@ export default function HeroSection() {
   };
 
   // TODO: trocar pelos números reais da SparkLab assim que estiverem definidos
+  // const stats = [
+  //   { value: "5", label: "Projetos entregues" },
+  //   { value: "2", label: "Clientes atendidos" },
+  //   { value: "4", label: "Frentes de atuação" },
+  //   { value: "100%", label: "Sob medida" },
+  // ];
   const stats = [
-    { value: "50+", label: "Projetos entregues" },
-    { value: "15+", label: "Clientes atendidos" },
-    { value: "3", label: "Frentes de atuação" },
-    { value: "100%", label: "Sob medida" },
-  ];
+  { value: "100%", label: "Índice de Satisfação" },
+  { value: "+5", label: "Soluções Lançadas" },
+  { value: "24/7", label: "Sistemas rodando sem quedas" },
+  { value: "100%", label: "Sob medida" },
+];
 
   const stack = ["React", "React Native", "PHP / Laravel", "Python", "OpenCV", "YOLO", "Tailwind CSS"];
 

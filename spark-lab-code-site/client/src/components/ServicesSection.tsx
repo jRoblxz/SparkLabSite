@@ -1,5 +1,6 @@
-import { motion, Variants } from 'framer-motion';
-import { Code2, Smartphone, Database, ScanEye, Zap } from "lucide-react";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Code2, Smartphone, Database, ScanEye, ArrowUpRight } from "lucide-react";
 import "@fontsource/league-spartan/700.css";
 
 export default function ServicesSection() {
@@ -7,49 +8,54 @@ export default function ServicesSection() {
     {
       icon: Code2,
       title: "Presença Digital e Vendas",
+      short: "Sites e landing pages de alta conversão.",
       description:
-        "Desenvolvimento de Landing Pages e sites de alta conversão, projetados para destacar sua marca e captar mais clientes na internet",
+        "Desenvolvimento de Landing Pages e sites de alta conversão, projetados para destacar sua marca e captar mais clientes na internet.",
+      capabilities: ["Landing pages", "Sites institucionais", "SEO técnico", "Copy orientada a conversão"],
       color: "#7c3aed",
+      code: "presenca_digital",
     },
     {
       icon: Smartphone,
       title: "Aplicativos Mobile",
+      short: "Apps nativos com uma base de código só.",
       description:
         "Desenvolvimento de aplicativos modernos e responsivos com React Native para iOS e Android.",
+      capabilities: ["React Native", "iOS & Android", "Push notifications", "Integração com APIs"],
       color: "#3b82f6",
+      code: "apps_mobile",
     },
     {
       icon: Database,
       title: "Automação e Gestão Interna",
+      short: "Fim das planilhas, início dos dados confiáveis.",
       description:
         "Sistemas web personalizados para organizar seu estoque, cadastros e processos diários. Diga adeus às planilhas lentas e ganhe tempo.",
+      capabilities: ["PDV & estoque", "Dashboards", "Fluxos automatizados", "Multiusuário"],
       color: "#f59e0b",
+      code: "automacao_gestao",
     },
     {
       icon: ScanEye,
       title: "IA & Visão Computacional",
+      short: "Câmeras que enxergam e decidem por você.",
       description:
         "Soluções inovadoras de automação e análise de dados utilizando Python, OpenCV e YOLO.",
+      capabilities: ["Detecção com YOLO", "Python & OpenCV", "Análise em tempo real", "Relatórios automáticos"],
       color: "#10b981",
+      code: "ia_visao_computacional",
     },
   ];
 
-  const containerVariants : Variants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.2 } },
-  };
-
-  const cardVariants : Variants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
-  };
+  const [active, setActive] = useState(0);
+  const current = services[active];
+  const Icon = current.icon;
 
   return (
     <section
       id="services"
       className="py-20 md:py-28 bg-[#1e1c1c] text-[#e4e0d7] relative overflow-hidden font-spartan"
     >
-      {/* Background Texture - Modernized Grid */}
       <div className="absolute inset-0 z-0 opacity-10">
         <motion.div
           className="absolute w-full h-full"
@@ -69,7 +75,7 @@ export default function ServicesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="mb-16 md:mb-20 space-y-4"
+          className="mb-12 md:mb-16 space-y-4"
         >
           <p className="font-mono text-xs tracking-[0.2em] text-[#7c3aed] uppercase">
             Especialidades
@@ -84,50 +90,107 @@ export default function ServicesSection() {
         </motion.div>
 
         <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
+          className="grid lg:grid-cols-[0.85fr_1.15fr] gap-3 lg:gap-4 rounded-3xl border border-white/10 bg-white/[0.03] p-3 lg:p-4"
         >
-          {services.map((service, index) => {
-            const Icon = service.icon;
-            return (
-              <motion.div
-                key={index}
-                variants={cardVariants}
-                whileHover={{ y: -8 }}
-                className="bg-[#e4e0d7] p-8 lg:p-9 rounded-2xl border border-[#e4e0d7] hover:border-[#7c3aed] transition-all duration-300 cursor-pointer shadow-xl hover:shadow-[0_0_30px_-5px_rgba(124,58,237,0.3)] group flex flex-col"
-              >
-                <motion.div
-                  className="w-14 h-14 rounded-xl flex items-center justify-center mb-7 border transition-all duration-300"
-                  style={{
-                    backgroundColor: `${service.color}15`,
-                    borderColor: `${service.color}30`,
-                  }}
-                  whileHover={{ scale: 1.1, rotate: [0, -10, 10, 0] }}
+          {/* Lista de serviços — funciona como um seletor de arquivos */}
+          <div className="flex flex-row lg:flex-col gap-2 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0">
+            {services.map((service, i) => {
+              const ItemIcon = service.icon;
+              const isActive = i === active;
+              return (
+                <button
+                  key={service.code}
+                  onClick={() => setActive(i)}
+                  className={`relative flex-shrink-0 lg:flex-shrink flex items-center gap-3 text-left px-4 py-4 rounded-2xl border transition-all duration-300 w-64 lg:w-full cursor-pointer ${
+                    isActive
+                      ? "bg-white/[0.06] border-white/10"
+                      : "bg-transparent border-transparent hover:bg-white/[0.03]"
+                  }`}
                 >
-                  <Icon size={28} style={{ color: service.color }} />
-                </motion.div>
+                  {isActive && (
+                    <motion.span
+                      layoutId="serviceActiveBar"
+                      className="absolute left-0 top-2 bottom-2 w-1 rounded-full"
+                      style={{ backgroundColor: service.color, boxShadow: `0 0 12px ${service.color}` }}
+                      transition={{ type: "spring", stiffness: 350, damping: 30 }}
+                    />
+                  )}
+                  <div
+                    className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors"
+                    style={{
+                      backgroundColor: isActive ? `${service.color}20` : "rgba(255,255,255,0.05)",
+                    }}
+                  >
+                    <ItemIcon size={20} style={{ color: isActive ? service.color : "#a39d92" }} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className={`text-sm font-semibold truncate ${isActive ? "text-white" : "text-[#d4d0c8]"}`}>
+                      {service.title}
+                    </p>
+                    <p className="text-xs text-[#a39d92] font-mono truncate hidden lg:block">
+                      {service.code}.ts
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
 
-                <h3 className="text-xl lg:text-2xl font-bold mb-3 text-[#1e1c1c] flex items-start gap-2">
-                  {service.title}{" "}
-                  <Zap size={18} className="text-[#7c3aed] opacity-50 mt-1 flex-shrink-0" />
+          {/* Painel de detalhe */}
+          <div className="relative rounded-2xl bg-[#141212] border border-white/5 p-6 sm:p-8 lg:p-10 min-h-[360px] overflow-hidden">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current.code}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.35, ease: "easeOut" }}
+              >
+                <div
+                  className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6 border"
+                  style={{ backgroundColor: `${current.color}15`, borderColor: `${current.color}30` }}
+                >
+                  <Icon size={30} style={{ color: current.color }} />
+                </div>
+
+                <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">
+                  {current.title}
                 </h3>
-                <p className="text-[#5a5753] leading-relaxed font-sans text-sm lg:text-base flex-1">
-                  {service.description}
+                <p className="text-base md:text-lg mb-6 font-sans" style={{ color: current.color }}>
+                  {current.short}
+                </p>
+                <p className="text-[#d4d0c8] leading-relaxed font-sans mb-8 max-w-xl">
+                  {current.description}
                 </p>
 
-                <motion.div
-                  className="mt-7 h-1 rounded-full origin-left"
-                  style={{ backgroundColor: service.color }}
-                  initial={{ width: "20%" }}
-                  whileHover={{ width: "100%" }}
-                  transition={{ duration: 0.3 }}
-                />
+                <div className="grid grid-cols-2 gap-3">
+                  {current.capabilities.map((cap, i) => (
+                    <div
+                      key={i}
+                      className="flex items-center gap-2 px-3 py-2.5 rounded-lg bg-white/[0.04] border border-white/5"
+                    >
+                      <span
+                        className="w-1.5 h-1.5 rounded-full flex-shrink-0"
+                        style={{ backgroundColor: current.color }}
+                      />
+                      <span className="text-sm text-[#e4e0d7] font-sans truncate">{cap}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-1.5 mt-8 text-sm font-semibold text-white hover:gap-2.5 transition-all"
+                >
+                  Falar sobre esse serviço <ArrowUpRight size={16} style={{ color: current.color }} />
+                </a>
               </motion.div>
-            );
-          })}
+            </AnimatePresence>
+          </div>
         </motion.div>
       </div>
     </section>

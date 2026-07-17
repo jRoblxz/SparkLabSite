@@ -1,6 +1,6 @@
 // src/i18n/locales.ts
 
-export type Language = 'pt' | 'en';
+export type Language = 'pt' | 'en' | 'es';
 
 export interface Project {
   title: string;
@@ -29,8 +29,8 @@ export interface Translation {
     home: string;
     about: string;
     skills: string;
-    experience: string,
-    recommendations: string,
+    experience: string;
+    recommendations: string;
     projects: string;
     contact: string;
   };
@@ -89,7 +89,7 @@ export interface Translation {
       email: string;
       phone: string;
       location: string;
-    }
+    };
   };
   recommendations: {
     title: string;
@@ -330,4 +330,118 @@ export const translations: Record<Language, Translation> = {
       rights: 'All rights reserved.',
     },
   },
+  es: {
+    nav: {
+      home: 'Inicio',
+      about: 'Sobre mí',
+      skills: 'Habilidades',
+      experience: 'Experiencia',
+      recommendations: 'Recomendaciones',
+      projects: 'Proyectos',
+      contact: 'Contacto',
+    },
+    hero: {
+      role: 'Desarrollador de Software',
+      description: 'Estudiante de Análisis y Desarrollo de Sistemas en Fatec, apasionado por crear soluciones tecnológicas innovadoras.',
+      btnContact: 'Contacto',
+      btnAbout: 'Sobre mí',
+      copyEmail: 'Copiar correo',
+      emailCopied: '¡Correo copiado!',
+    },
+    about: {
+      title: 'Sobre',
+      me: 'Mí',
+      p1: 'Soy João Pedro Costa Roblez, estudiante de Análisis y Desarrollo de Sistemas, actualmente en el último término de la carrera, con graduación prevista para mediados de 2026.',
+      p2: 'Trabajo profesionalmente como Auxiliar de Desarrollo de Sistemas en Unoeste, en el departamento de Diseño Instruccional, responsable de la gestión y desarrollo de soluciones para laboratorios exclusivos de la institución, como la Sala Betha y la Arena Lab.',
+      p3: 'Tengo experiencia en el desarrollo de sistemas usando React, PHP y Laravel, además de conocimientos iniciales en Unity. Tengo un fuerte interés en crear soluciones tecnológicas que unan eficiencia, innovación y calidad.',
+      p4: 'Busco constantemente mejorar mis conocimientos y contribuir a proyectos que generen un impacto real, agregando valor a través de la tecnología.',
+      educationTitle: 'Educación',
+      educationCourse: 'Análisis y Desarrollo de Sistemas',
+      educationStatus: 'Graduación prevista: Mediados de 2026',
+    },
+    skills: {
+      title: 'Mis Habilidades',
+      frontend: 'Front-End',
+      backend: 'Back-End',
+      tools: 'Herramientas',
+      database: 'Base de Datos',
+    },
+    experience: {
+      title: 'Experiencia Profesional',
+      list: [
+        {
+          title: 'Asistente Téc. en Desarrollo de Sistemas',
+          company: 'Unoeste',
+          period: '2025 - Actual',
+          location: 'Presidente Prudente, SP',
+          description: 'Trabajando en el desarrollo y mantenimiento de sistemas institucionales, brindando soporte a aplicaciones web e integrando nuevas funcionalidades.',
+          skills: ['React', 'PHP', 'Laravel', 'Base de Datos', 'Full Stack', 'Tailwind CSS']
+        },
+        {
+          title: 'Asistente Administrativo',
+          company: 'Alimentos Wuilson',
+          period: '2023 - 2025 (SEP)',
+          location: 'Regente Feijó, SP',
+          description: 'Responsable de la logística inversa, controlando devoluciones y autorizaciones, baja de facturas de devoluciones, actualización y alimentación de la hoja de cálculo de control, informes de devoluciones, reposición de faltantes y daños en clientes y transportistas. También asistiendo al sector de facturación, organización de facturas, cancelación y registro de conductores.',
+          skills: ['Habilidades analíticas', 'Office', 'Logística Inversa', 'Conferencias', 'Soporte']
+        },
+        {
+          title: 'Aprendiz de Logística',
+          company: 'Alimentos Wuilson',
+          period: '2022 - 2023',
+          location: 'Regente Feijó, SP',
+          description: 'Asistía en el control de entregas brindando previsiones al cliente, prorrogando recibos vencidos, dando de baja comprobantes, alimentando y actualizando hojas de cálculo de control de entregas.',
+          skills: ['Trabajo en equipo', 'Office', 'Desempeño de entregas', 'Conferencias', 'Soporte']
+        },
+      ],
+    },
+    projects: {
+      title: 'Mis Proyectos',
+      btnGithub: 'Ver en GitHub',
+      list: [
+        {
+            title: "Proyecto TCC",
+            description: "Proyecto de Conclusión de Curso enfocado en Análisis y Desarrollo de Sistemas. Una plataforma completa para la gestión académica.",
+            technologies: ['PHP', 'Laravel', 'MySQL', 'React', 'N8N'],
+            link: "https://github.com/jRoblxz/Projeto_TCC",
+        },
+      ]
+    },
+    contact: {
+      title: 'Trabajemos Juntos',
+      subtitle: '¿Tienes un proyecto en mente? Contáctanos y hagamos realidad tus ideas',
+      infoTitle: 'Información de Contacto',
+      socialTitle: 'Síguenos en nuestras redes sociales',
+      labels: {
+        email: 'Correo',
+        phone: 'Teléfono',
+        location: 'Ubicación'
+      },
+      form: {
+        nameLabel: 'Nombre',
+        namePlaceholder: 'Tu nombre',
+        emailLabel: 'Correo',
+        emailPlaceholder: 'tu@correo.com',
+        SubjectLabel: 'Asunto',
+        SubjectPlaceholder: 'Escribe el asunto...',
+        messageLabel: 'Mensaje',
+        messagePlaceholder: 'Describe tu proyecto...',
+        btnSubmit: 'Enviar Mensaje'
+      }
+    },
+    recommendations: {
+        title: 'Recomendaciones',
+        btnLinkedin: 'Ver en LinkedIn',
+        list: [
+            {
+                name: 'Victor Almeida',
+                title: 'Unity Developer | AR | MR | VR',
+                text: 'João Roblez es un profesional notable, tuve el honor de trabajar a su lado y pude ver de cerca cómo funciona su dedicación y metodología de trabajo aplicada. Dedicado y atento a los más mínimos detalles...',
+            },
+        ]
+    },
+    footer: {
+      rights: 'Todos los derechos reservados.',
+    },
+  }
 };

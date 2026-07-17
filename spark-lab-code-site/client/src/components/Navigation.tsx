@@ -2,14 +2,15 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import { Menu, X, Zap } from "lucide-react";
 import { useLocation } from "wouter";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 import "@fontsource/league-spartan/500.css";
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hovered, setHovered] = useState<number | null>(null);
   const [, navigate] = useLocation();
 
-  // Barra de progresso do scroll — reforça o motivo "spark" como fio condutor da navegação
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 200,
@@ -18,9 +19,7 @@ export default function Navigation() {
   });
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -32,17 +31,20 @@ export default function Navigation() {
     { label: "Sobre", href: "#about" },
   ];
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1, delayChildren: 0.1 },
-    },
-  };
+  // NOVA FUNÇÃO: Intercepta o clique e faz o scroll suave
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    setIsOpen(false); // Fecha o menu mobile se estiver aberto
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: -10 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+    const targetId = href.replace("#", "");
+    const elem = document.getElementById(targetId);
+    
+    if (elem) {
+      elem.scrollIntoView({ behavior: "smooth" });
+    } else if (href === "#home") {
+      // Fallback para o Início caso a div #home não exista
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
   const handleHomeClick = () => {
@@ -52,95 +54,96 @@ export default function Navigation() {
 
   const handleContactClick = () => {
     setIsOpen(false);
-    const contactSection = document.getElementById("contact");
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: "smooth" });
-    }
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <nav
-      className={`fixed top-0 w-full z-50 transition-all duration-500 ease-in-out font-spartan ${
-        scrolled || isOpen
-          ? "bg-[#1e1c1c]/80 backdrop-blur-lg border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.5)] py-2"
-          : "bg-transparent border-b border-transparent py-4"
-      }`}
-    >
-      {/* Spark progress line */}
+    <div className="fixed top-0 inset-x-0 z-50 font-spartan">
       <motion.div
         style={{ scaleX }}
-        className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#7c3aed] origin-left shadow-[0_0_8px_#7c3aed]"
+        className="h-[2px] bg-[#7c3aed] origin-left shadow-[0_0_8px_#7c3aed]"
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16 md:h-20">
-          {/* Logo com animação de pulso sutil no hover */}
-          <motion.div
+      <nav
+        className={`mx-auto transition-all duration-500 ease-in-out ${
+          scrolled
+            ? "mt-3 max-w-5xl rounded-2xl border border-white/10 bg-[#1e1c1c]/85 backdrop-blur-xl shadow-[0_10px_40px_rgba(0,0,0,0.4)] px-3"
+            : "mt-0 max-w-full rounded-none border-b border-transparent bg-transparent px-4 sm:px-6 lg:px-8"
+        }`}
+      >
+        <div className="flex justify-between items-center h-16 md:h-[4.5rem]">
+          {/* Logo */}
+          <motion.span
+            onClick={handleHomeClick}
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
-            className="flex items-center"
+            className="cursor-pointer h-10 md:h-12 flex items-center group flex-shrink-0"
           >
-            <span
-              onClick={handleHomeClick}
-              className="cursor-pointer h-12 md:h-16 flex items-center group"
-            >
-              <img
-                src="/logo_branca.png"
-                alt="SparkLab"
-                className="h-40 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-              />
-            </span>
-          </motion.div>
+            <img
+              src="/logo_branca.png"
+              alt="SparkLab"
+              className="h-32 md:h-36 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+            />
+          </motion.span>
 
           {/* Desktop Navigation */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            className="hidden md:flex items-center space-x-8"
+          <div
+            className="hidden md:flex items-center gap-1 mx-4 px-1.5 py-1.5 rounded-full border border-white/5 bg-black/20"
+            onMouseLeave={() => setHovered(null)}
           >
-            {navItems.map(item => (
-              <motion.a
+            {navItems.map((item, i) => (
+              <a
                 key={item.label}
-                variants={itemVariants}
                 href={item.href}
-                className="text-[#e4e0d7] font-medium hover:text-[#7c3aed] transition-colors duration-300 relative group"
+                onClick={(e) => handleNavClick(e, item.href)}
+                onMouseEnter={() => setHovered(i)}
+                className="relative px-4 py-2 rounded-full text-sm font-mono text-[#d4d0c8] hover:text-white transition-colors"
               >
-                {item.label}
-                <motion.span
-                  className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#7c3aed] group-hover:w-full transition-all duration-300 shadow-[0_0_10px_#7c3aed]"
-                  initial={{ width: 0 }}
-                  whileHover={{ width: "100%" }}
-                />
-              </motion.a>
+                {hovered === i && (
+                  <motion.span
+                    layoutId="navHoverPill"
+                    className="absolute inset-0 rounded-full bg-white/10 border border-[#7c3aed]/30"
+                    transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                  />
+                )}
+                <span className="relative z-10 flex items-center gap-1.5">
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full transition-colors ${
+                      hovered === i ? "bg-[#7c3aed]" : "bg-white/20"
+                    }`}
+                  />
+                  {item.label}
+                </span>
+              </a>
             ))}
+          </div>
 
-            {/* Botão Elétrico Desktop */}
+          {/* Controles Direitos */}
+          <div className="flex items-center gap-2 md:gap-3 flex-shrink-0">
+            <LanguageSwitcher />
+
             <motion.button
-              whileHover={{
-                scale: 1.05,
-                boxShadow: "0 0 20px rgba(124, 58, 237, 0.4)",
-              }}
+              whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(124, 58, 237, 0.4)" }}
               whileTap={{ scale: 0.95 }}
               onClick={handleContactClick}
-              className="px-6 py-2.5 bg-[#7c3aed] text-white font-medium rounded-xl hover:bg-[#6d28d9] transition-all flex items-center gap-2 shadow-[0_0_15px_rgba(124,58,237,0.2)]"
+              className="hidden md:flex px-5 py-2.5 bg-[#7c3aed] text-white text-sm font-medium rounded-xl hover:bg-[#6d28d9] transition-all items-center gap-2 shadow-[0_0_15px_rgba(124,58,237,0.2)] whitespace-nowrap"
             >
-              Começar Projeto <Zap size={16} className="fill-white" />
+              Começar Projeto <Zap size={15} className="fill-white" />
             </motion.button>
-          </motion.div>
 
-          {/* Mobile Menu Button */}
-          <motion.button
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-[#e4e0d7] hover:text-[#7c3aed] transition-colors focus:outline-none"
-          >
-            {isOpen ? <X size={28} /> : <Menu size={28} />}
-          </motion.button>
+            <motion.button
+              whileTap={{ scale: 0.95 }}
+              onClick={() => setIsOpen(!isOpen)}
+              className="md:hidden text-[#e4e0d7] hover:text-[#7c3aed] transition-colors focus:outline-none p-1"
+              aria-label="Menu"
+            >
+              {isOpen ? <X size={26} /> : <Menu size={26} />}
+            </motion.button>
+          </div>
         </div>
 
-        {/* Mobile Navigation com transição fluida */}
+        {/* Mobile Navigation */}
         <AnimatePresence>
           {isOpen && (
             <motion.div
@@ -150,21 +153,22 @@ export default function Navigation() {
               transition={{ duration: 0.3, ease: "easeInOut" }}
               className="md:hidden overflow-hidden"
             >
-              <div className="flex flex-col space-y-4 py-6 border-t border-white/10 mt-2">
+              <div className="flex flex-col gap-1 py-4 border-t border-white/10 mt-2">
                 {navItems.map(item => (
-                  <motion.a
+                  <a
                     key={item.label}
                     href={item.href}
-                    onClick={() => setIsOpen(false)}
-                    className="text-[#e4e0d7] text-lg font-medium hover:text-[#7c3aed] px-2 transition-colors duration-300"
+                    onClick={(e) => handleNavClick(e, item.href)}
+                    className="flex items-center gap-2 text-[#e4e0d7] text-base font-mono hover:text-[#7c3aed] px-3 py-3 rounded-lg hover:bg-white/5 transition-colors"
                   >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#7c3aed]" />
                     {item.label}
-                  </motion.a>
+                  </a>
                 ))}
 
                 <motion.button
                   onClick={handleContactClick}
-                  className="mt-4 px-6 py-4 mx-2 bg-[#7c3aed] text-white font-bold rounded-xl hover:bg-[#6d28d9] transition-colors text-center flex items-center justify-center gap-2"
+                  className="mt-3 px-6 py-4 mx-2 bg-[#7c3aed] text-white font-bold rounded-xl hover:bg-[#6d28d9] transition-colors text-center flex items-center justify-center gap-2"
                 >
                   Começar Projeto <Zap size={18} className="fill-white" />
                 </motion.button>
@@ -172,7 +176,7 @@ export default function Navigation() {
             </motion.div>
           )}
         </AnimatePresence>
-      </div>
-    </nav>
+      </nav>
+    </div>
   );
 }
