@@ -46,6 +46,21 @@ export default function PortfolioSection() {
         "https://wa.me/5518996653079?text=Olá, gostaria de agendar uma demonstração do sistema BarberFlow.",
       detailsLink: "/projetos/barberflow",
     },
+    // NOVO PROJETO ADICIONADO AQUI:
+    {
+      title: "Shinny Joias",
+      role: "E-commerce & Gestão de Catálogo",
+      challenge:
+        "Dificuldade em gerenciar o inventário de peças únicas e oferecer uma experiência de compra online premium e fluida.",
+      solution:
+        "Plataforma de e-commerce integrada com painel administrativo (API) para gestão centralizada de produtos e pedidos.",
+      result: "Catálogo 100% sincronizado online",
+      tags: ["E-commerce", "Integração de API", "UI/UX Premium"],
+      image: "/shinnyjoias.png", // Lembre-se de adicionar a imagem na pasta public!
+      demoLink:
+        "https://wa.me/5518996653079?text=Olá, gostaria de saber mais sobre o case da Shinny Joias.",
+      detailsLink: "/projetos/shinnyjoias",
+    },
   ];
 
   useEffect(() => {

@@ -29,7 +29,7 @@ export default function HeroSection() {
   { value: "100%", label: "Sob medida" },
 ];
 
-  const stack = ["React", "React Native", "PHP / Laravel", "Python", "OpenCV", "YOLO", "Tailwind CSS"];
+  const benefits = ["Vendas Automatizadas", "Gestão de Estoque", "Aplicativos Próprios", "E-commerce de Alta Conversão", "Fim das Planilhas", "Relatórios em Tempo Real"];
 
   return (
     <section
@@ -67,21 +67,19 @@ export default function HeroSection() {
             variants={itemVariants}
             className="space-y-7 bg-white/5 p-8 md:p-11 rounded-3xl border border-white/10 backdrop-blur-xl shadow-2xl shadow-purple-900/10"
           >
-            <div className="inline-flex items-center gap-2 font-mono text-xs md:text-sm text-[#a78bfa] tracking-tight">
-              <span className="text-[#7c3aed]">//</span> desenvolvimento_de_software.sob_medida()
+            <div className="inline-flex items-center gap-2 font-bold text-xs md:text-sm text-[#7c3aed] uppercase tracking-widest">
+              <Zap size={14} className="fill-[#7c3aed]" /> Tecnologia para Negócios
             </div>
 
             <h1 className="text-[2.75rem] leading-[1.05] sm:text-6xl md:text-6xl font-bold tracking-tight">
-              Código que resolve.{" "}
+              Pare de perder tempo com planilhas.{" "}
               <span className="text-[#7c3aed] relative inline-block">
-                Software que transforma.
+                Automatize sua empresa.
                 <span className="absolute bottom-1 left-0 w-full h-1 bg-[#7c3aed]"></span>
               </span>
             </h1>
             <p className="text-lg md:text-xl text-[#d4d0c8] leading-relaxed font-sans">
-              Projetamos e construímos sistemas, sites e aplicativos sob medida
-              para empresas que precisam de tecnologia sólida — não de mais uma
-              promessa genérica.
+              Criamos sistemas de gestão, lojas virtuais e aplicativos que organizam suas vendas, controlam seu estoque e colocam o seu negócio para rodar no piloto automático.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 pt-2">
               <motion.a
@@ -183,12 +181,12 @@ export default function HeroSection() {
           <motion.div
             className="flex gap-3 w-max"
             animate={{ x: ["0%", "-50%"] }}
-            transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
+            transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
           >
-            {[...stack, ...stack].map((item, i) => (
+            {[...benefits, ...benefits].map((item, i) => (
               <span
                 key={i}
-                className="font-mono text-xs md:text-sm text-[#a39d92] border border-white/10 rounded-full px-4 py-2 whitespace-nowrap"
+                className="font-mono font-bold text-xs md:text-sm text-[#a39d92] border border-white/10 rounded-full px-4 py-2 whitespace-nowrap"
               >
                 {item}
               </span>

@@ -35,6 +35,7 @@ export default defineConfig({
       ".manusvm.computer",
       "localhost",
       "127.0.0.1",
+      'nitro-joao.tailf34530.ts.net',
     ],
     fs: {
       strict: true,

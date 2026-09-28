@@ -12,6 +12,7 @@ import About from "@/pages/About";
 // 1. Importe as novas páginas (ajuste o caminho da pasta caso tenha salvo em outro lugar, como components)
 import TemperandinPage from "@/components/Projects/TemperandinPage";
 import BarberflowPage from "@/components/Projects/BarberflowPage";
+import ShinnyJoiasPage from "./components/Projects/ShinnyJoiasPage";
 
 function Router() {
   return (
@@ -22,6 +23,7 @@ function Router() {
       {/* 2. Novas rotas comerciais para os Estudos de Caso */}
       <Route path={"/projetos/temperandin"} component={TemperandinPage} />
       <Route path={"/projetos/barberflow"} component={BarberflowPage} />
+      <Route path={"/projetos/shinnyjoias"} component={ShinnyJoiasPage} />
 
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}

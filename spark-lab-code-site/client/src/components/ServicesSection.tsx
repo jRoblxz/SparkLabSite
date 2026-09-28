@@ -6,44 +6,44 @@ import "@fontsource/league-spartan/700.css";
 export default function ServicesSection() {
   const services = [
     {
-      icon: Code2,
-      title: "Presença Digital e Vendas",
-      short: "Sites e landing pages de alta conversão.",
+      icon: Database,
+      title: "Sistemas de Gestão & Estoque",
+      short: "O fim da bagunça nas planilhas e no caixa.",
       description:
-        "Desenvolvimento de Landing Pages e sites de alta conversão, projetados para destacar sua marca e captar mais clientes na internet.",
-      capabilities: ["Landing pages", "Sites institucionais", "SEO técnico", "Copy orientada a conversão"],
+        "Sistemas personalizados para organizar o seu estoque, registrar vendas e controlar o caixa. Tenha a visão clara do seu lucro diário e saiba exatamente o que precisa ser reposto sem perder tempo.",
+      capabilities: ["PDV & Caixa", "Controle de Estoque", "Relatórios de Lucro", "Acesso de qualquer lugar"],
       color: "#7c3aed",
-      code: "presenca_digital",
+      code: "gestao_estoque",
+    },
+    {
+      icon: Code2,
+      title: "Lojas Virtuais & E-commerce",
+      short: "Venda 24 horas por dia, 7 dias por semana.",
+      description:
+        "Criamos lojas virtuais premium e catálogos digitais. Seus clientes compram de forma rápida e segura pelo celular, e os pedidos caem direto no seu painel de controle organizados e pagos.",
+      capabilities: ["Checkout Rápido", "Catálogo de Produtos", "Pagamento via Pix/Cartão", "Integração com Estoque"],
+      color: "#3b82f6",
+      code: "ecommerce_vendas",
     },
     {
       icon: Smartphone,
-      title: "Aplicativos Mobile",
-      short: "Apps nativos com uma base de código só.",
+      title: "Aplicativos Exclusivos",
+      short: "O seu negócio na palma da mão do cliente.",
       description:
-        "Desenvolvimento de aplicativos modernos e responsivos com React Native para iOS e Android.",
-      capabilities: ["React Native", "iOS & Android", "Push notifications", "Integração com APIs"],
-      color: "#3b82f6",
-      code: "apps_mobile",
-    },
-    {
-      icon: Database,
-      title: "Automação e Gestão Interna",
-      short: "Fim das planilhas, início dos dados confiáveis.",
-      description:
-        "Sistemas web personalizados para organizar seu estoque, cadastros e processos diários. Diga adeus às planilhas lentas e ganhe tempo.",
-      capabilities: ["PDV & estoque", "Dashboards", "Fluxos automatizados", "Multiusuário"],
+        "Aplicativos sob medida para iPhones e Androids. Ideal para programas de fidelidade, agendamentos diretos e delivery próprio, tirando sua empresa da dependência de plataformas de terceiros.",
+      capabilities: ["iOS & Android", "Agendamentos", "Notificações direto no celular", "Fidelização de Clientes"],
       color: "#f59e0b",
-      code: "automacao_gestao",
+      code: "apps_exclusivos",
     },
     {
       icon: ScanEye,
-      title: "IA & Visão Computacional",
-      short: "Câmeras que enxergam e decidem por você.",
+      title: "Câmeras Inteligentes (IA)",
+      short: "Tecnologia que enxerga e analisa por você.",
       description:
-        "Soluções inovadoras de automação e análise de dados utilizando Python, OpenCV e YOLO.",
-      capabilities: ["Detecção com YOLO", "Python & OpenCV", "Análise em tempo real", "Relatórios automáticos"],
+        "Sistemas avançados que utilizam Inteligência Artificial para analisar vídeos em tempo real. Identifique o fluxo de clientes na sua loja, rastreie objetos ou crie métricas automáticas sem esforço humano.",
+      capabilities: ["Contagem de Pessoas", "Análise de Fluxo", "Monitoramento Inteligente", "Geração de Dados Automáticos"],
       color: "#10b981",
-      code: "ia_visao_computacional",
+      code: "cameras_inteligentes",
     },
   ];
 

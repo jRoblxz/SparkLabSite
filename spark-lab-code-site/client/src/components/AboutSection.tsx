@@ -76,23 +76,21 @@ export default function AboutSection() {
               Sobre a SparkLab
             </p>
             <h2 className="text-4xl md:text-5xl font-bold leading-tight">
-              Construindo software{" "}
-              <span className="text-[#7c3aed]">com propósito.</span>
+              Tecnologia para quem{" "}
+              <span className="text-[#7c3aed]">quer resultados.</span>
             </h2>
             <p className="text-lg text-[#d4d0c8] leading-relaxed font-sans">
-              Minha jornada com tecnologia vai muito além de escrever código.
-              Atuando profissionalmente no desenvolvimento de sistemas
-              educacionais e na gestão de laboratórios de inovação e tecnologia
-              (como a Sala Betha e Arena Lab), entendo que o melhor software é
-              aquele que resolve problemas reais e potencializa as capacidades
-              do usuário.
+              Minha jornada com tecnologia me ensinou uma lição fundamental: o
+              melhor sistema não é o mais complexo, mas sim aquele que resolve o
+              seu problema de forma prática. Na SparkLab, não vendemos
+              "códigos", entregamos eficiência operacional.
             </p>
             <p className="text-lg text-[#d4d0c8] leading-relaxed font-sans">
-              Através da SparkLab, trago uma visão pragmática e corporativa:
-              construo sistemas institucionais complexos em PHP/Laravel,
-              interfaces modernas e responsivas em React, e soluções de alto
-              impacto com Visão Computacional. Meu compromisso é entregar
-              excelência, performance e transparência em cada projeto.
+              Nossa missão é tirar a sua empresa do caos das planilhas manuais e
+              da desorganização financeira. Construímos sistemas de gestão,
+              lojas virtuais e ferramentas sob medida que automatizam processos,
+              protegem o seu lucro e permitem que você foque no que realmente
+              importa: fazer o seu negócio crescer.
             </p>
           </motion.div>
         </div>
