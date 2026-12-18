@@ -3,8 +3,65 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Code2, Smartphone, Database, ScanEye, ArrowUpRight } from "lucide-react";
 import "@fontsource/league-spartan/700.css";
 
+type ServiceDemo = {
+  src: string;
+  poster: string;
+  /** "desktop" = moldura de navegador; "mobile" = moldura de celular */
+  format: "desktop" | "mobile";
+  caption: string;
+};
+
+/** Vídeo de exemplo do serviço, em loop e sem som, dentro de uma moldura de dispositivo. */
+function DemoVideo({ demo, color }: { demo: ServiceDemo; color: string }) {
+  const video = (
+    <video
+      key={demo.src}
+      src={demo.src}
+      poster={demo.poster}
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      className="w-full h-full object-cover object-top"
+    />
+  );
+
+  return (
+    <figure className="mb-8">
+      {demo.format === "mobile" ? (
+        <div className="mx-auto w-[220px] sm:w-[240px] rounded-[2.2rem] bg-[#0d0c0c] p-2.5 border border-white/10 shadow-2xl">
+          <div className="rounded-[1.7rem] overflow-hidden aspect-[390/780] bg-[#1e1c1c]">{video}</div>
+        </div>
+      ) : (
+        <div className="rounded-xl bg-[#0d0c0c] border border-white/10 p-2 shadow-2xl">
+          <div className="flex items-center gap-1.5 mb-2 px-1">
+            <span className="w-2 h-2 rounded-full bg-[#ff5f57]" />
+            <span className="w-2 h-2 rounded-full bg-[#febc2e]" />
+            <span className="w-2 h-2 rounded-full bg-[#28c840]" />
+          </div>
+          <div className="rounded-lg overflow-hidden aspect-[16/10] bg-[#1e1c1c]">{video}</div>
+        </div>
+      )}
+      <figcaption className="mt-3 flex items-center justify-center gap-2 text-xs text-[#a39d92] font-mono text-center">
+        <span className="w-1.5 h-1.5 rounded-full animate-pulse flex-shrink-0" style={{ backgroundColor: color }} />
+        {demo.caption}
+      </figcaption>
+    </figure>
+  );
+}
+
 export default function ServicesSection() {
-  const services = [
+  const services: {
+    icon: typeof Database;
+    title: string;
+    short: string;
+    description: string;
+    capabilities: string[];
+    color: string;
+    code: string;
+    demo?: ServiceDemo;
+  }[] = [
     {
       icon: Database,
       title: "Sistemas de Gestão & Estoque",
@@ -14,16 +71,28 @@ export default function ServicesSection() {
       capabilities: ["PDV & Caixa", "Controle de Estoque", "Relatórios de Lucro", "Acesso de qualquer lugar"],
       color: "#7c3aed",
       code: "gestao_estoque",
+      demo: {
+        src: "/videos/gestao.mp4",
+        poster: "/videos/gestao.jpg",
+        format: "desktop",
+        caption: "Exemplos reais: painéis de gestão da Craque Academy (escolinha) e da PaceRun (assessoria).",
+      },
     },
     {
       icon: Code2,
-      title: "Lojas Virtuais & E-commerce",
-      short: "Venda 24 horas por dia, 7 dias por semana.",
+      title: "Presença Digital & E-commerce",
+      short: "Seu negócio vendendo 24 horas por dia.",
       description:
-        "Criamos lojas virtuais premium e catálogos digitais. Seus clientes compram de forma rápida e segura pelo celular, e os pedidos caem direto no seu painel de controle organizados e pagos.",
-      capabilities: ["Checkout Rápido", "Catálogo de Produtos", "Pagamento via Pix/Cartão", "Integração com Estoque"],
+        "Landing pages, sites e lojas virtuais que transformam visitantes em clientes. Seu público conhece seu trabalho, se inscreve ou compra pelo celular, e tudo cai direto no seu painel organizado e pago.",
+      capabilities: ["Landing Pages", "Inscrição Online", "Pagamento via Pix/Cartão", "Catálogo de Produtos"],
       color: "#3b82f6",
-      code: "ecommerce_vendas",
+      code: "presenca_digital",
+      demo: {
+        src: "/videos/presenca-digital.mp4",
+        poster: "/videos/presenca-digital.jpg",
+        format: "desktop",
+        caption: "Landing pages que criamos para a Craque Academy e para a PaceRun.",
+      },
     },
     {
       icon: Smartphone,
@@ -34,6 +103,12 @@ export default function ServicesSection() {
       capabilities: ["iOS & Android", "Agendamentos", "Notificações direto no celular", "Fidelização de Clientes"],
       color: "#f59e0b",
       code: "apps_exclusivos",
+      demo: {
+        src: "/videos/app-aluno.mp4",
+        poster: "/videos/app-aluno.jpg",
+        format: "mobile",
+        caption: "Área do aluno da PaceRun: treino do dia, semana, conteúdos e indicações no celular.",
+      },
     },
     {
       icon: ScanEye,
@@ -150,12 +225,16 @@ export default function ServicesSection() {
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.35, ease: "easeOut" }}
               >
-                <div
-                  className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6 border"
-                  style={{ backgroundColor: `${current.color}15`, borderColor: `${current.color}30` }}
-                >
-                  <Icon size={30} style={{ color: current.color }} />
-                </div>
+                {current.demo && <DemoVideo demo={current.demo} color={current.color} />}
+
+                {!current.demo && (
+                  <div
+                    className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6 border"
+                    style={{ backgroundColor: `${current.color}15`, borderColor: `${current.color}30` }}
+                  >
+                    <Icon size={30} style={{ color: current.color }} />
+                  </div>
+                )}
 
                 <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">
                   {current.title}

@@ -61,6 +61,34 @@ export default function PortfolioSection() {
         "https://wa.me/5518996653079?text=Olá, gostaria de saber mais sobre o case da Shinny Joias.",
       detailsLink: "/projetos/shinnyjoias",
     },
+    {
+      title: "Craque Academy",
+      role: "Gestão de Escolinha de Futebol",
+      challenge:
+        "Fichas de alunos em cadernos, avaliações sem histórico, horários de campo em conflito e mensalidades conferidas uma a uma no extrato.",
+      solution:
+        "Portal com ficha e avaliação dos atletas, turmas e agenda de campos, mensalidades com inadimplentes e landing page para captar alunos.",
+      result: "Escolinha inteira em um só painel",
+      tags: ["Gestão de Alunos", "Mensalidades", "Landing Page"],
+      image: "/projetos/craque/dashboard.webp",
+      demoLink:
+        "https://wa.me/5518996653079?text=Olá, gostaria de agendar uma demonstração do sistema para escolinha de futebol.",
+      detailsLink: "/projetos/craque-academy",
+    },
+    {
+      title: "PaceRun",
+      role: "Plataforma para Assessoria Esportiva",
+      challenge:
+        "Planilha semanal individual enviada no WhatsApp para cada aluno e Pix conferido na mão todo mês.",
+      solution:
+        "Treinos semanais por aluno com cumprimento, app do aluno no celular, pagamento por cartão/Pix com baixa automática e programa de indicação.",
+      result: "Semana de treino montada em 1 clique",
+      tags: ["App do Aluno", "Pagamento Recorrente", "Indicações"],
+      image: "/projetos/pacerun/dashboard.webp",
+      demoLink:
+        "https://wa.me/5518996653079?text=Olá, gostaria de agendar uma demonstração da plataforma para assessoria esportiva.",
+      detailsLink: "/projetos/pacerun",
+    },
   ];
 
   useEffect(() => {

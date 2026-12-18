@@ -13,6 +13,8 @@ import About from "@/pages/About";
 import TemperandinPage from "@/components/Projects/TemperandinPage";
 import BarberflowPage from "@/components/Projects/BarberflowPage";
 import ShinnyJoiasPage from "./components/Projects/ShinnyJoiasPage";
+import CraqueAcademyPage from "@/components/Projects/CraqueAcademyPage";
+import PaceRunPage from "@/components/Projects/PaceRunPage";
 
 function Router() {
   return (
@@ -24,6 +26,8 @@ function Router() {
       <Route path={"/projetos/temperandin"} component={TemperandinPage} />
       <Route path={"/projetos/barberflow"} component={BarberflowPage} />
       <Route path={"/projetos/shinnyjoias"} component={ShinnyJoiasPage} />
+      <Route path={"/projetos/craque-academy"} component={CraqueAcademyPage} />
+      <Route path={"/projetos/pacerun"} component={PaceRunPage} />
 
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
