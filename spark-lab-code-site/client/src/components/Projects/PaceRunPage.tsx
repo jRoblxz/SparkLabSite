@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import ShowcaseCasePage from "./ShowcaseCasePage";
 
-const IMG = "/projetos/pacerun";
+const IMG = "/img/cases/pacerun";
 
 export default function PaceRunPage() {
   return (

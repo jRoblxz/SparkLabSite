@@ -70,7 +70,7 @@ export default function PortfolioSection() {
         "Portal com ficha e avaliação dos atletas, turmas e agenda de campos, mensalidades com inadimplentes e landing page para captar alunos.",
       result: "Escolinha inteira em um só painel",
       tags: ["Gestão de Alunos", "Mensalidades", "Landing Page"],
-      image: "/projetos/craque/dashboard.webp",
+      image: "/img/cases/craque/dashboard.webp",
       demoLink:
         "https://wa.me/5518996653079?text=Olá, gostaria de agendar uma demonstração do sistema para escolinha de futebol.",
       detailsLink: "/projetos/craque-academy",
@@ -84,7 +84,7 @@ export default function PortfolioSection() {
         "Treinos semanais por aluno com cumprimento, app do aluno no celular, pagamento por cartão/Pix com baixa automática e programa de indicação.",
       result: "Semana de treino montada em 1 clique",
       tags: ["App do Aluno", "Pagamento Recorrente", "Indicações"],
-      image: "/projetos/pacerun/dashboard.webp",
+      image: "/img/cases/pacerun/dashboard.webp",
       demoLink:
         "https://wa.me/5518996653079?text=Olá, gostaria de agendar uma demonstração da plataforma para assessoria esportiva.",
       detailsLink: "/projetos/pacerun",

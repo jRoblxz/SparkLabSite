@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import ShowcaseCasePage from "./ShowcaseCasePage";
 
-const IMG = "/projetos/craque";
+const IMG = "/img/cases/craque";
 
 export default function CraqueAcademyPage() {
   return (
