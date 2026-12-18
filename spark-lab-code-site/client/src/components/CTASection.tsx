@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Send, Check, Zap, Sparkles } from "lucide-react";
+import { Mail, Phone, MapPin, Check, Zap, Sparkles } from "lucide-react";
 import { useState } from "react";
 import "@fontsource/league-spartan/400.css";
 import "@fontsource/league-spartan/500.css";
@@ -36,15 +36,16 @@ export default function CTASection() {
       form.append("Subject", formData.Subject);
       form.append("message", formData.message);
 
+      // a API PHP é publicada pelo mesmo deploy em /api (ver .github/workflows/main.yml)
       const response = await fetch(
-        "https://joaoroblez.sparklab.dev.br/api/contact.php",
+        "/api/contact.php",
         {
           method: "POST",
           body: form,
         }
       );
 
-      if (!response.ok) throw new Error("Erro no servidor");
+      if (!response.ok) throw new Error("Não foi possível enviar agora. Chame no WhatsApp: (18) 99665-3079");
 
       const data = await response.json();
       if (!data.success) throw new Error(data.message || "Erro ao enviar");
@@ -77,12 +78,6 @@ export default function CTASection() {
     },
     {
       icon: Phone,
-      label: "Telefone",
-      value: "+55 (18) 99665-3079",
-      href: "tel:+5518996653079",
-    },
-    {
-      icon: Phone,
       label: "WhatsApp",
       value: "+55 (18) 99665-3079",
       href: "https://wa.me/5518996653079",
@@ -90,8 +85,8 @@ export default function CTASection() {
     {
       icon: MapPin,
       label: "Localização",
-      value: "Presidente Prudente, SP - Brasil",
-      href: "#",
+      value: "Presidente Prudente, SP - Atendimento em todo o Brasil",
+      href: "https://wa.me/5518996653079",
     },
   ];
 
@@ -104,7 +99,7 @@ export default function CTASection() {
   return (
     <section
       id="contact"
-      className="bg-[#e4e0d7] relative overflow-hidden font-spartan min-h-screen flex flex-col py-24"
+      className="bg-[#e4e0d7] relative overflow-hidden font-spartan flex flex-col py-20 md:py-28"
     >
       {/* Efeito de Faíscas no Fundo */}
       <div className="absolute inset-0 opacity-10 pointer-events-none">
@@ -133,7 +128,7 @@ export default function CTASection() {
             <Zap className="text-[#7c3aed] fill-[#7c3aed]" /> Vamos Trabalhar Juntos
           </h2>
           <p className="text-lg text-[#5a5753] max-w-2xl mx-auto">
-            Tem um projeto em mente? Entre em contato conosco e vamos transformar suas ideias em realidade
+            Conte o problema do seu negócio. A gente responde com uma proposta de solução, sem compromisso.
           </p>
         </motion.div>
 
@@ -155,6 +150,7 @@ export default function CTASection() {
                 <motion.a
                   key={index}
                   href={info.href}
+                  {...(info.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   whileHover={{ x: 10 }}
                   className="flex items-start gap-4 p-5 bg-white rounded-2xl border border-[#d4d0c8] hover:border-[#7c3aed] hover:shadow-lg transition-all duration-300 cursor-pointer"
                 >

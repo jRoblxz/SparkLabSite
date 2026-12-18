@@ -8,6 +8,7 @@ import CTASection from '@/components/CTASection';
 import Footer from '@/components/Footer';
 import AboutSection from '@/components/AboutSection';
 import FeaturedProductSection from '@/components/FeaturedProductSection';
+import WhatsAppButton from '@/components/WhatsAppButton';
 
 export default function Home() {
   return (
@@ -21,9 +22,10 @@ export default function Home() {
         <PortfolioSection />
         <SocialProofSection />
         <AboutSection />
-        {/* <CTASection /> */}
+        <CTASection />
       </main>
       <Footer />
+      <WhatsAppButton />
     </div>
   );
 }

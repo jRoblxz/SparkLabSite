@@ -1,30 +1,9 @@
 import { motion } from "framer-motion";
-import { Target, Eye, Heart, Zap } from "lucide-react";
+import { Zap } from "lucide-react";
 import Joao from "@/components/assets/Images/joao.png";
 import "@fontsource/league-spartan/700.css";
 
 export default function AboutSection() {
-  const values = [
-    {
-      icon: Target,
-      title: "Missão",
-      description:
-        "Transformar ideias complexas em soluções de software elegantes e eficientes, combinando código limpo com o entendimento profundo da necessidade comercial e operacional.",
-    },
-    {
-      icon: Eye,
-      title: "Visão",
-      description:
-        "Ser reconhecido como um parceiro tecnológico de excelência, entregando projetos de alto padrão que unem inovação constante e máxima solidez técnica.",
-    },
-    {
-      icon: Heart,
-      title: "Valores",
-      description:
-        "Transparência no processo, excelência na execução, aprendizado contínuo e foco absoluto na resolução do problema real do cliente.",
-    },
-  ];
-
   return (
     <section
       id="about"
@@ -41,7 +20,7 @@ export default function AboutSection() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* A História / O Fundador - Card Premium */}
-        <div className="grid md:grid-cols-2 gap-12 items-center mb-24">
+        <div className="grid md:grid-cols-2 gap-12 items-center">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -95,43 +74,6 @@ export default function AboutSection() {
           </motion.div>
         </div>
 
-        {/* Missão, Visão e Valores - Cards Iluminados */}
-        <div className="grid md:grid-cols-3 gap-8">
-          {values.map((item, index) => {
-            const Icon = item.icon;
-            return (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.2 }}
-                viewport={{ once: true }}
-                className="bg-[#242222] p-10 rounded-2xl border border-white/5 hover:border-[#7c3aed]/50 group transition-all duration-300 shadow-lg hover:shadow-[0_0_30px_-5px_rgba(124,58,237,0.3)] relative overflow-hidden"
-              >
-                <div className="absolute inset-0 bg-gradient-to-b from-[#7c3aed]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-
-                <div className="relative z-10">
-                  <div className="w-16 h-16 bg-[#1e1c1c] rounded-2xl flex items-center justify-center mb-8 border border-white/10 group-hover:scale-110 group-hover:bg-[#7c3aed] group-hover:shadow-[0_0_15px_rgba(124,58,237,0.5)] transition-all duration-300">
-                    <Icon
-                      size={32}
-                      className="text-[#e4e0d7] transition-colors group-hover:text-white"
-                    />
-                  </div>
-                  <h3 className="text-2xl font-bold mb-4 text-white flex items-center gap-2">
-                    {item.title}{" "}
-                    <Zap
-                      size={18}
-                      className="text-[#7c3aed] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    />
-                  </h3>
-                  <p className="text-[#d4d0c8] leading-relaxed font-sans">
-                    {item.description}
-                  </p>
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
       </div>
     </section>
   );

@@ -11,43 +11,9 @@ export default function SocialProofSection() {
     role: "Setor de Alimentação e Varejo",
   };
 
-  const capabilities = [
-    "PDV & Estoque",
-    "Agendamento Online",
-    "Sistemas Institucionais",
-    "Apps React Native",
-    "Visão Computacional",
-    "Automação de Processos",
-    "Dashboards & BI",
-    "Integração de Pagamentos",
-  ];
-
   return (
     <section className="py-20 md:py-24 bg-[#1e1c1c] text-[#e4e0d7] relative overflow-hidden font-spartan">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Faixa de capacidades — funciona como prova social enquanto não há logos de clientes públicos */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="mb-16 md:mb-20"
-        >
-          <p className="text-center font-mono text-xs tracking-[0.2em] text-[#a39d92] mb-6 uppercase">
-            Onde a SparkLab entrega valor
-          </p>
-          <div className="flex flex-wrap justify-center gap-3">
-            {capabilities.map((item, i) => (
-              <span
-                key={i}
-                className="px-4 py-2 rounded-full border border-white/10 text-sm text-[#d4d0c8] font-sans hover:border-[#7c3aed]/50 hover:text-white transition-colors"
-              >
-                {item}
-              </span>
-            ))}
-          </div>
-        </motion.div>
-
         {/* Depoimento em destaque */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

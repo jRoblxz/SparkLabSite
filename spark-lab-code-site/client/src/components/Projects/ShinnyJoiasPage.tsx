@@ -15,28 +15,28 @@ export default function ShinnyJoiasPage() {
   const features = [
     {
       icon: ShoppingBag,
-      title: "Gestão de Catálogo Premium",
+      title: "Acerto Automático por Lote",
       description:
-        "Painel administrativo robusto para cadastro de coleções, variações de materiais e controle de estoque de peças exclusivas em tempo real.",
+        "Cada lote de peças tem faturamento, comissão da revendedora, valor a repassar ao fornecedor e lucro líquido calculados sozinhos. O acerto deixa de ser feito na calculadora.",
     },
     {
       icon: Gem,
-      title: "Vitrine Digital de Alta Performance",
+      title: "Estoque e Catálogo Online",
       description:
-        "Interface desenhada para valorizar o produto. Carregamento rápido de imagens em alta resolução e navegação fluida que converte visitantes em clientes.",
+        "Joias cadastradas com foto, código de preço e status (disponível ou vendida), publicadas em um catálogo online elegante para as clientes escolherem pelo celular.",
     },
     {
       icon: MonitorSmartphone,
-      title: "Sistema Pronto para Crescer",
+      title: "PDV e Cobrança de Fiado",
       description:
-        "Tecnologia estruturada para organizar não apenas as vendas da sua loja (varejo), mas totalmente escalável para gerenciar grandes volumes e distribuições de quem atua como fornecedor.",
+        "Vendas registradas em segundos à vista ou parceladas. As parcelas em aberto viram uma lista de cobranças com vencimento e saldo de cada cliente.",
     },
   ];
 
   const stats = [
-    { value: "100%", label: "Inventário Sincronizado" },
-    { value: "24/7", label: "Disponibilidade de Vendas" },
-    { value: "B2B/B2C", label: "Para Fornecedores e Lojistas" },
+    { value: "0", label: "Acertos na calculadora" },
+    { value: "24/7", label: "Catálogo online" },
+    { value: "100%", label: "Fiados sob controle" },
   ];
 
   return (
@@ -86,7 +86,7 @@ export default function ShinnyJoiasPage() {
               transition={{ delay: 0.05 }}
               className="inline-block px-4 py-2 bg-[#7c3aed]/10 text-[#7c3aed] rounded-full font-bold text-sm border border-[#7c3aed]/20"
             >
-              E-commerce & Gestão Integrada
+              Revenda de Joias & Gestão de Lotes
             </motion.div>
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
@@ -94,8 +94,8 @@ export default function ShinnyJoiasPage() {
               transition={{ delay: 0.1 }}
               className="text-4xl md:text-6xl font-bold leading-tight"
             >
-              Experiência premium para vendas de{" "}
-              <span className="text-[#7c3aed]">Alto Valor.</span>
+              Do caderno de fiado ao{" "}
+              <span className="text-[#7c3aed]">acerto automático.</span>
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -103,7 +103,7 @@ export default function ShinnyJoiasPage() {
               transition={{ delay: 0.2 }}
               className="text-xl text-[#d4d0c8] font-sans"
             >
-              A Shinny Joias precisava de uma plataforma que refletisse a elegância de seus produtos, unindo uma vitrine digital impecável a um sistema inteligente para gestão de pedidos.
+              A Shinny Joias revende joias em lotes de um fornecedor. Criamos um sistema que controla estoque, vendas, parcelas e o acerto de cada lote, com um catálogo online à altura das peças.
             </motion.p>
           </div>
 
@@ -118,7 +118,7 @@ export default function ShinnyJoiasPage() {
               beforeImage="/shinnyjoias-before.png" 
               afterImage="/shinnyjoias.png"
               beforeLabel="Vendas Manuais"
-              afterLabel="E-commerce Shinny Joias"
+              afterLabel="Sistema Shinny Joias"
             />
           </motion.div>
 
@@ -163,7 +163,7 @@ export default function ShinnyJoiasPage() {
                 </h3>
               </div>
               <p className="text-[#d4d0c8] leading-relaxed font-sans">
-                A gestão de um catálogo de joias através de métodos informais limita o alcance da marca. Depender exclusivamente de redes sociais ou planilhas fragmentadas torna difícil o controle do inventário de peças exclusivas e prejudica a jornada de compra do cliente de alto ticket.
+                Vendas anotadas em planilha e caderno, fiados espalhados em post-its e o acerto com o fornecedor feito na calculadora no fim de cada lote. Peças vendidas duas vezes, parcelas esquecidas e nenhuma clareza de quanto realmente sobrou de lucro.
               </p>
             </div>
             <div className="rounded-2xl border border-[#7c3aed]/20 bg-[#7c3aed]/5 p-8">
@@ -176,7 +176,7 @@ export default function ShinnyJoiasPage() {
                 </h3>
               </div>
               <p className="text-[#d4d0c8] leading-relaxed font-sans">
-                Arquitetamos um sistema onde a beleza encontra a performance. Uma loja virtual ultrarrápida para os clientes, conectada a um painel de controle seguro que centraliza a gestão de estoque, processamento de pedidos e atualização de catálogo. A estrutura é flexível: atende perfeitamente quem revende para o consumidor final, mas também é escalável para organizar as vendas e a distribuição de quem é fornecedor.
+                Um painel único: o PDV registra a venda e baixa a peça do estoque, o crediário gera as parcelas e a lista de cobrança, e o painel do lote mostra faturamento, comissão, repasse ao fornecedor e lucro líquido em tempo real. Para as clientes, um catálogo online com as peças disponíveis.
               </p>
             </div>
           </div>
@@ -224,13 +224,13 @@ export default function ShinnyJoiasPage() {
             Próximo passo
           </p>
           <h2 className="text-4xl font-bold mb-6">
-            Vamos digitalizar suas vendas?
+            Vamos organizar suas vendas?
           </h2>
           <p className="text-lg mb-10 text-white/80 font-sans">
-            Do catálogo ao checkout, construímos plataformas de e-commerce seguras e otimizadas para escalar o seu negócio.
+            Do estoque ao acerto, construímos sistemas que tiram o seu negócio do caderno e mostram o seu lucro de verdade.
           </p>
           <a
-            href="https://wa.me/5518996653079?text=Olá, quero agendar uma demonstração de uma plataforma de e-commerce para o meu negócio."
+            href="https://wa.me/5518996653079?text=Olá, quero conhecer o sistema de gestão de vendas da Shinny Joias."
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 bg-white text-[#7c3aed] font-bold rounded-xl hover:bg-gray-100 transition-colors shadow-2xl"

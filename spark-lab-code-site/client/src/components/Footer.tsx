@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import { Code2 } from 'lucide-react';
 import SparkDivider from '@/components/SparkDivider';
 import "@fontsource/league-spartan/700.css";
 
@@ -8,29 +7,30 @@ export default function Footer() {
 
   const footerLinks = [
     {
-      title: 'Empresa',
+      title: 'Navegação',
       links: [
-        { name: 'Sobre Mim', href: '#about' },
-        { name: 'Contato', href: '#contact' },
-        { name: 'Projetos', href: '#portfolio' },
+        { name: 'Especialidades', href: '/#services' },
+        { name: 'Cases', href: '/#portfolio' },
+        { name: 'Sobre', href: '/#about' },
+        { name: 'Contato', href: '/#contact' },
       ],
     },
     {
-      title: 'Serviços',
+      title: 'Especialidades',
       links: [
-        { name: 'Desenvolvimento Web', href: '#services' },
-        { name: 'Aplicativos Mobile', href: '#services' },
-        { name: 'Sistemas Institucionais', href: '#services' },
-        { name: 'IA & Visão Computacional', href: '#services' },
+        { name: 'Sistemas de Gestão & Estoque', href: '/#services' },
+        { name: 'Presença Digital & E-commerce', href: '/#services' },
+        { name: 'Aplicativos Exclusivos', href: '/#services' },
+        { name: 'Câmeras Inteligentes (IA)', href: '/#services' },
       ],
     },
     {
-      title: 'Links Úteis',
+      title: 'Contato',
       links: [
-        { name: 'Portfólio', href: '#portfolio' },
-        { name: 'Contato', href: '#contact' },
-        { name: 'FAQ', href: '#' },
-        { name: 'Orçamento', href: '#' },
+        { name: 'WhatsApp: (18) 99665-3079', href: 'https://wa.me/5518996653079' },
+        { name: 'contato@sparklab.dev.br', href: 'mailto:contato@sparklab.dev.br' },
+        { name: 'Instagram', href: 'https://www.instagram.com/joaoroblxz' },
+        { name: 'LinkedIn', href: 'https://linkedin.com/in/joaoroblez' },
       ],
     },
   ];
@@ -56,7 +56,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#1e1c1c] text-[#e4e0d7] pt-4 pb-16 relative overflow-hidden font-spartan">
+    <footer className="bg-[#1e1c1c] text-[#e4e0d7] pt-4 pb-28 md:pb-16 relative overflow-hidden font-spartan">
       {/* Animated Background */}
       <div className="absolute inset-0 overflow-hidden opacity-5">
         <motion.div
@@ -78,13 +78,14 @@ export default function Footer() {
         >
           {/* Brand */}
           <motion.div variants={itemVariants} className="space-y-4">
-            <div className="flex items-center gap-2">
-              <Code2 size={28} className="text-[#7c3aed]" />
-              <span className="text-2xl font-bold">Spark</span>
-            </div>
+            {/* o PNG tem margem transparente em cima e embaixo; a altura maior compensa (igual à Navigation) */}
+            <a href="/" className="flex items-center h-12 -ml-1 overflow-visible">
+              <img src="/logo_branca.png" alt="SparkLab" className="h-32 w-auto object-contain" />
+            </a>
             <p className="text-[#d4d0c8] font-sans">
-              Transformando ideias em soluções de software inovadoras e escaláveis.
+              Sistemas de gestão, sites e aplicativos sob medida para tirar o seu negócio das planilhas.
             </p>
+            <p className="text-sm text-[#a39d92] font-sans">Presidente Prudente, SP</p>
           </motion.div>
 
           {/* Links */}
@@ -96,6 +97,7 @@ export default function Footer() {
                   <li key={i}>
                     <motion.a
                       href={link.href}
+                      {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                       whileHover={{ x: 5 }}
                       className="text-[#d4d0c8] hover:text-[#7c3aed] transition-colors duration-300 font-sans"
                     >
@@ -126,35 +128,12 @@ export default function Footer() {
           className="flex flex-col md:flex-row justify-between items-center"
         >
           <motion.p variants={itemVariants} className="text-[#d4d0c8] font-sans">
-            © {currentYear} Spark. Todos os direitos reservados.
+            © {currentYear} SparkLab. Todos os direitos reservados.
           </motion.p>
 
-          <motion.div
-            variants={itemVariants}
-            className="flex gap-6 mt-4 md:mt-0"
-          >
-            <motion.a
-              href="#"
-              whileHover={{ scale: 1.1 }}
-              className="text-[#d4d0c8] hover:text-[#7c3aed] transition-colors duration-300 font-sans"
-            >
-              Privacidade
-            </motion.a>
-            <motion.a
-              href="#"
-              whileHover={{ scale: 1.1 }}
-              className="text-[#d4d0c8] hover:text-[#7c3aed] transition-colors duration-300 font-sans"
-            >
-              Termos
-            </motion.a>
-            <motion.a
-              href="#"
-              whileHover={{ scale: 1.1 }}
-              className="text-[#d4d0c8] hover:text-[#7c3aed] transition-colors duration-300 font-sans"
-            >
-              Cookies
-            </motion.a>
-          </motion.div>
+          <motion.p variants={itemVariants} className="text-sm text-[#a39d92] font-mono mt-4 md:mt-0 md:mr-48">
+            Feito com ⚡ pela própria SparkLab
+          </motion.p>
         </motion.div>
       </div>
     </footer>
