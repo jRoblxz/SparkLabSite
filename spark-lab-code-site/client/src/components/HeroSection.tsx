@@ -1,10 +1,23 @@
+import { useEffect, useState } from 'react';
 import { motion, Variants } from 'framer-motion';
 import { ArrowRight, Code2, Zap } from 'lucide-react';
 import "@fontsource/league-spartan/400.css";
 import "@fontsource/league-spartan/500.css";
 import "@fontsource/league-spartan/700.css";
 
+/** Vídeo de fundo: versão leve no celular e só a imagem estática para quem prefere menos movimento. */
+function useHeroVideo() {
+  const [src, setSrc] = useState<string | null>(null);
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    setSrc(window.innerWidth < 768 ? "/videos/hero-bg-mobile.mp4" : "/videos/hero-bg.mp4");
+  }, []);
+  return src;
+}
+
 export default function HeroSection() {
+  const videoSrc = useHeroVideo();
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: { opacity: 1, transition: { staggerChildren: 0.2, delayChildren: 0.3 } },
@@ -36,18 +49,25 @@ export default function HeroSection() {
       id="home"
       className="min-h-screen flex flex-col justify-center bg-[#1e1c1c] text-[#e4e0d7] pt-28 pb-10 relative overflow-hidden font-spartan"
     >
-      {/* Background Pattern - Modernized and Subtle */}
-      <div className="absolute inset-0 z-0 overflow-hidden opacity-10">
-        <motion.div
-          className="absolute w-full h-full"
-          animate={{ backgroundPosition: ["0px 0px", "100px 100px"] }}
-          transition={{ duration: 20, repeat: Infinity as any, ease: "linear" }}
-          style={{
-            backgroundImage:
-              "radial-gradient(circle, rgba(124, 58, 237, 0.2) 1px, rgba(0,0,0,0) 1px)",
-            backgroundSize: "30px 30px",
-          }}
-        />
+      {/* Vídeo de fundo: parede 3D com telas reais dos sistemas da SparkLab */}
+      <div className="absolute inset-0 z-0 overflow-hidden" aria-hidden>
+        <img src="/videos/hero-bg.jpg" alt="" className="absolute inset-0 w-full h-full object-cover" />
+        {videoSrc && (
+          <video
+            src={videoSrc}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+        )}
+        {/* camadas para o texto ficar legível e o vídeo "afundar" na página */}
+        <div className="absolute inset-0 bg-[#1e1c1c]/55" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#1e1c1c] via-[#1e1c1c]/70 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#1e1c1c] to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#1e1c1c] to-transparent" />
         <motion.div
           className="absolute -top-40 -left-40 w-[600px] h-[600px] bg-[#7c3aed] rounded-full mix-blend-screen filter blur-[150px] opacity-20"
           animate={{ x: [-100, 100, -100], y: [-100, 100, -100] }}
@@ -65,7 +85,7 @@ export default function HeroSection() {
           {/* Content - Flutuando em um Glass Card */}
           <motion.div
             variants={itemVariants}
-            className="space-y-7 bg-white/5 p-8 md:p-11 rounded-3xl border border-white/10 backdrop-blur-xl shadow-2xl shadow-purple-900/10"
+            className="space-y-7 bg-[#1e1c1c]/60 p-8 md:p-11 rounded-3xl border border-white/10 backdrop-blur-xl shadow-2xl shadow-purple-900/20"
           >
             <div className="inline-flex items-center gap-2 font-bold text-xs md:text-sm text-[#7c3aed] uppercase tracking-widest">
               <Zap size={14} className="fill-[#7c3aed]" /> Tecnologia para Negócios
@@ -114,7 +134,8 @@ export default function HeroSection() {
               transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
               className="w-96 h-96 border-4 border-[#7c3aed]/30 rounded-full p-6 relative flex items-center justify-center group"
             >
-              <motion.div className="absolute inset-0 bg-[#7c3aed]/10 rounded-full blur-2xl opacity-50 group-hover:opacity-100 transition-opacity" />
+              <div className="absolute inset-0 rounded-full bg-[#1e1c1c]/70 backdrop-blur-md" />
+              <motion.div className="absolute inset-0 bg-[#7c3aed]/15 rounded-full blur-2xl opacity-60 group-hover:opacity-100 transition-opacity" />
 
               {/* Imagem da Faísca Pulsando com Glow */}
               <motion.img

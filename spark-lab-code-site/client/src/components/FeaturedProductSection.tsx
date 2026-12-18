@@ -97,23 +97,6 @@ export default function FeaturedProductSection() {
               <div className="absolute inset-0 bg-gradient-to-tr from-[#7c3aed]/30 to-transparent"></div>
             </div>
 
-            <motion.div
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -bottom-8 -left-8 bg-white p-6 rounded-2xl shadow-xl border border-[#e4e0d7] hidden md:block"
-            >
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
-                  <Target size={24} className="text-green-600" />
-                </div>
-                <div>
-                  <p className="text-sm text-[#5a5753] font-medium font-sans">
-                    Precisão do Rastreio
-                  </p>
-                  <p className="text-2xl font-bold text-[#1e1c1c] font-mono">98.5%</p>
-                </div>
-              </div>
-            </motion.div>
           </motion.div>
         </div>
       </div>
