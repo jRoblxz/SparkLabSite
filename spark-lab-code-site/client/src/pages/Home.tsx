@@ -6,7 +6,6 @@ import PortfolioSection from '@/components/PortfolioSection';
 import CTASection from '@/components/CTASection';
 import Footer from '@/components/Footer';
 import AboutSection from '@/components/AboutSection';
-import FeaturedProductSection from '@/components/FeaturedProductSection';
 import WhatsAppButton from '@/components/WhatsAppButton';
 
 export default function Home() {
@@ -15,7 +14,6 @@ export default function Home() {
       <Navigation />
       <main className="flex-1">
         <HeroSection />
-        <FeaturedProductSection />
         <ServicesSection />
         <WhyUsSection />
         <PortfolioSection />

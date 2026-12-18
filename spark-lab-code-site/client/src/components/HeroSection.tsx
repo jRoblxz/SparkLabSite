@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, Variants } from 'framer-motion';
-import { ArrowRight, Code2, Zap } from 'lucide-react';
+import { ArrowRight, Code2 } from 'lucide-react';
 import "@fontsource/league-spartan/400.css";
 import "@fontsource/league-spartan/500.css";
 import "@fontsource/league-spartan/700.css";
@@ -28,26 +28,10 @@ export default function HeroSection() {
     visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
   };
 
-  // TODO: trocar pelos números reais da SparkLab assim que estiverem definidos
-  // const stats = [
-  //   { value: "5", label: "Projetos entregues" },
-  //   { value: "2", label: "Clientes atendidos" },
-  //   { value: "4", label: "Frentes de atuação" },
-  //   { value: "100%", label: "Sob medida" },
-  // ];
-  const stats = [
-  { value: "100%", label: "Índice de Satisfação" },
-  { value: "+5", label: "Soluções Lançadas" },
-  { value: "24/7", label: "Sistemas rodando sem quedas" },
-  { value: "100%", label: "Sob medida" },
-];
-
-  const benefits = ["Vendas Automatizadas", "Gestão de Estoque", "Aplicativos Próprios", "E-commerce de Alta Conversão", "Fim das Planilhas", "Relatórios em Tempo Real"];
-
   return (
     <section
       id="home"
-      className="min-h-screen flex flex-col justify-center bg-[#1e1c1c] text-[#e4e0d7] pt-28 pb-10 relative overflow-hidden font-spartan"
+      className="min-h-screen flex flex-col justify-center bg-[#1e1c1c] text-[#e4e0d7] pt-28 pb-16 relative overflow-hidden font-spartan"
     >
       {/* Vídeo de fundo: parede 3D com telas reais dos sistemas da SparkLab */}
       <div className="absolute inset-0 z-0 overflow-hidden" aria-hidden>
@@ -64,7 +48,8 @@ export default function HeroSection() {
           />
         )}
         {/* camadas para o texto ficar legível e o vídeo "afundar" na página */}
-        <div className="absolute inset-0 bg-[#1e1c1c]/55" />
+        <div className="absolute inset-0 bg-[#1e1c1c]/45" />
+        <div className="absolute inset-0 bg-[#1e1c1c]/35 md:hidden" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#1e1c1c] via-[#1e1c1c]/70 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#1e1c1c] to-transparent" />
         <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#1e1c1c] to-transparent" />
@@ -82,44 +67,41 @@ export default function HeroSection() {
           animate="visible"
           className="grid md:grid-cols-2 gap-12 items-center"
         >
-          {/* Content - Flutuando em um Glass Card */}
-          <motion.div
-            variants={itemVariants}
-            className="space-y-7 bg-[#1e1c1c]/60 p-8 md:p-11 rounded-3xl border border-white/10 backdrop-blur-xl shadow-2xl shadow-purple-900/20"
-          >
-            <div className="inline-flex items-center gap-2 font-bold text-xs md:text-sm text-[#7c3aed] uppercase tracking-widest">
-              <Zap size={14} className="fill-[#7c3aed]" /> Tecnologia para Negócios
+          {/* Texto direto sobre o vídeo, sem cartão */}
+          <motion.div variants={itemVariants} className="space-y-8 text-center md:text-left">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 backdrop-blur-md px-4 py-1.5 text-xs md:text-sm font-medium text-[#d4d0c8]">
+              <span className="w-2 h-2 rounded-full bg-[#7c3aed] shadow-[0_0_10px_#7c3aed]" />
+              Sistemas, apps e sites sob medida
             </div>
 
-            <h1 className="text-[2.75rem] leading-[1.05] sm:text-6xl md:text-6xl font-bold tracking-tight">
-              Pare de perder tempo com planilhas.{" "}
-              <span className="text-[#7c3aed] relative inline-block">
-                Automatize sua empresa.
-                <span className="absolute bottom-1 left-0 w-full h-1 bg-[#7c3aed]"></span>
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.02] tracking-tight [text-shadow:0_4px_40px_rgba(0,0,0,0.6)]">
+              Sua empresa <br className="hidden sm:block" />
+              no{" "}
+              <span className="bg-gradient-to-r from-[#a78bfa] to-[#7c3aed] bg-clip-text text-transparent">
+                piloto automático.
               </span>
             </h1>
-            <p className="text-lg md:text-xl text-[#d4d0c8] leading-relaxed font-sans">
-              Criamos sistemas de gestão, lojas virtuais e aplicativos que organizam suas vendas, controlam seu estoque e colocam o seu negócio para rodar no piloto automático.
+
+            <p className="text-lg md:text-xl text-[#d4d0c8]/90 leading-relaxed font-sans max-w-md mx-auto md:mx-0">
+              Chega de planilha. A gente cria o sistema que organiza suas vendas, estoque e clientes.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 pt-2">
+
+            <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
               <motion.a
-                whileHover={{
-                  scale: 1.05,
-                  boxShadow: "0 0 30px rgba(124, 58, 237, 0.6)",
-                }}
-                whileTap={{ scale: 0.95 }}
+                whileHover={{ scale: 1.04, boxShadow: "0 0 30px rgba(124, 58, 237, 0.6)" }}
+                whileTap={{ scale: 0.96 }}
                 href="#contact"
-                className="px-8 py-3.5 bg-[#7c3aed] text-white font-semibold rounded-xl flex items-center justify-center gap-2 hover:bg-[#6d28d9] transition-all duration-300 shadow-[0_0_15px_rgba(124,58,237,0.4)]"
+                className="px-8 py-4 bg-[#7c3aed] text-white font-semibold rounded-full flex items-center justify-center gap-2 hover:bg-[#6d28d9] transition-colors shadow-[0_0_20px_rgba(124,58,237,0.45)]"
               >
-                <Zap size={20} className="fill-white" /> Começar Projeto
+                Começar projeto <ArrowRight size={18} />
               </motion.a>
               <motion.a
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.96 }}
                 href="#portfolio"
-                className="px-8 py-3.5 border-2 border-white/10 text-[#d4d0c8] font-semibold rounded-xl flex items-center justify-center hover:bg-white/5 transition-all duration-300"
+                className="px-8 py-4 rounded-full border border-white/20 bg-white/5 backdrop-blur-md text-[#e4e0d7] font-semibold flex items-center justify-center hover:bg-white/10 transition-colors"
               >
-                Ver Portfólio
+                Ver projetos
               </motion.a>
             </div>
           </motion.div>
@@ -170,51 +152,19 @@ export default function HeroSection() {
           </motion.div>
         </motion.div>
 
-        {/* Stats strip — prova de impacto, tipografia mono como um "console.log" de resultados */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          viewport={{ once: true }}
-          className="mt-14 md:mt-20 grid grid-cols-2 md:grid-cols-4 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl overflow-hidden"
-        >
-          {stats.map((stat, i) => (
-            <div
-              key={i}
-              className={`flex flex-col items-center justify-center text-center py-6 px-4 ${
-                i !== 0 ? "border-l border-white/10" : ""
-              } ${i === 2 ? "border-t md:border-t-0 border-white/10" : ""} ${
-                i === 3 ? "border-t md:border-t-0 border-white/10" : ""
-              }`}
-            >
-              <span className="font-mono text-3xl md:text-4xl font-bold text-white [text-shadow:0_0_20px_rgba(124,58,237,0.5)]">
-                {stat.value}
-              </span>
-              <span className="mt-1 text-xs md:text-sm text-[#a39d92] tracking-wide">
-                {stat.label}
-              </span>
-            </div>
-          ))}
-        </motion.div>
-
-        {/* Tech marquee */}
-        <div className="mt-8 relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-          <motion.div
-            className="flex gap-3 w-max"
-            animate={{ x: ["0%", "-50%"] }}
-            transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-          >
-            {[...benefits, ...benefits].map((item, i) => (
-              <span
-                key={i}
-                className="font-mono font-bold text-xs md:text-sm text-[#a39d92] border border-white/10 rounded-full px-4 py-2 whitespace-nowrap"
-              >
-                {item}
-              </span>
-            ))}
-          </motion.div>
-        </div>
       </div>
+
+      <motion.a
+        href="#services"
+        aria-label="Rolar para baixo"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 hidden md:flex w-7 h-11 rounded-full border-2 border-white/25 justify-center pt-2"
+      >
+        <motion.span
+          className="w-1 h-2 rounded-full bg-white/70"
+          animate={{ y: [0, 12, 0], opacity: [1, 0.2, 1] }}
+          transition={{ duration: 1.8, repeat: Infinity }}
+        />
+      </motion.a>
     </section>
   );
 }
